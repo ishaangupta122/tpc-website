@@ -9,27 +9,23 @@ const Typewriter = ({ text, speed = 100, delay = 1000 }) => {
     let timer;
 
     if (isDeleting) {
-      // Remove text letter by letter
       if (index > 0) {
         timer = setTimeout(() => {
           setDisplayedText((prev) => prev.slice(0, prev.length - 1));
           setIndex(index - 1);
         }, speed);
       } else {
-        // After finishing deleting, wait for a delay before typing again
         timer = setTimeout(() => {
           setIsDeleting(false);
         }, delay);
       }
     } else {
-      // Add text letter by letter
       if (index < text.length) {
         timer = setTimeout(() => {
           setDisplayedText((prev) => prev + text[index]);
           setIndex(index + 1);
         }, speed);
       } else {
-        // After fully typing, start deleting the text
         timer = setTimeout(() => {
           setIsDeleting(true);
         }, delay);

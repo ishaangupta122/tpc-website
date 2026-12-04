@@ -1,0 +1,16 @@
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { AchievementsController } from './achievements.controller';
+import { AchievementsService } from './achievements.service';
+import { Achievement, AchievementsSchema } from './achievement.model';
+
+@Module({
+  imports: [
+    MongooseModule.forFeature([
+      { name: Achievement.name, schema: AchievementsSchema },
+    ]),
+  ],
+  controllers: [AchievementsController],
+  providers: [AchievementsService],
+})
+export class AchievementsModule {}

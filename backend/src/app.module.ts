@@ -1,36 +1,69 @@
-import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { Module, ValidationPipe } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-// import { AuthModule } from './auth/auth.module';
-import { UsersModule } from './users/users.module';
-import { EventsModule } from './events/events.module';
-import { FacultyModule } from './faculty/faculty.module';
-import { UpdatesModule } from './updates/updates.module';
-import { PlacementsModule } from './placements/placements.module';
-import { JwtModule } from '@nestjs/jwt';
-import { CommitteeModule } from './committee/committee.module';
-import { ActivityModule } from './activities/activity.module';
-import { GalleryModule } from './gallery/gallery.module';
-import { SuccessStoryModule } from './successstory/successstory.module';
+import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { validateEnv } from './core/env';
+import { AppExceptionFilter } from './core/exception.filter';
+import { AuthGuard } from './features/auth/auth.guard';
+import { AuthModule } from './features/auth/auth.module';
+import { AchievementsModule } from './features/achievements/achievements.module';
+import { AicteCoursesModule } from './features/aicte-courses/aicte-courses.module';
+import { CommitteeModule } from './features/committee/committee.module';
+import { ContactModule } from './features/contact/contact.module';
+import { DashboardModule } from './features/dashboard/dashboard.module';
+import { DepartmentsModule } from './features/departments/departments.module';
+import { DocumentsModule } from './features/documents/documents.module';
+import { EventsModule } from './features/events/events.module';
+import { FacultyModule } from './features/faculty/faculty.module';
+import { GalleryModule } from './features/gallery/gallery.module';
+import { MediaModule } from './features/media/media.module';
+import { NoticesModule } from './features/notices/notices.module';
+import { PlacementsModule } from './features/placements/placements.module';
+import { PrincipalModule } from './features/principal/principal.module';
+import { SuccessStoryModule } from './features/success-stories/success-stories.module';
+import { SystemModule } from './features/system/system.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
-    MongooseModule.forRoot(process.env.MONGO_URI),
-    JwtModule.register({
-      secret: process.env.JWT_SECRET || '',
-      signOptions: { expiresIn: '1h' },
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validate: validateEnv,
+      ignoreEnvFile: process.env.NODE_ENV === 'test',
     }),
-    PlacementsModule,
-    UpdatesModule,
-    // AuthModule,
-    UsersModule,
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 300 }]),
+    MongooseModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        uri: config.getOrThrow<string>('MONGO_URI'),
+      }),
+    }),
+    AuthModule,
+    AchievementsModule,
+    AicteCoursesModule,
+    CommitteeModule,
+    ContactModule,
+    DashboardModule,
+    DepartmentsModule,
+    DocumentsModule,
     EventsModule,
     FacultyModule,
-    CommitteeModule,
-    ActivityModule,
     GalleryModule,
+    MediaModule,
+    NoticesModule,
+    PlacementsModule,
+    PrincipalModule,
     SuccessStoryModule,
+    SystemModule,
+  ],
+  providers: [
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: AuthGuard },
+    {
+      provide: APP_PIPE,
+      useValue: new ValidationPipe({ whitelist: true, transform: true }),
+    },
+    { provide: APP_FILTER, useClass: AppExceptionFilter },
   ],
 })
 export class AppModule {}

@@ -26,6 +26,11 @@ export const topbarLinks = [
     link: "/mandatory-disclosure",
   },
   {
+    id: 8,
+    name: "EOA",
+    link: "/eoa",
+  },
+  {
     id: 6,
     name: "TPC Newsletter",
     link: "/tpc-newsletter",
@@ -38,50 +43,17 @@ export const topbarLinks = [
 ];
 
 export const homePageCarousel = [
-  {
-    image: "./boys_hostel.jpg",
-    title: "Slide 1",
-    description: "Description for slide 1",
-  },
-  {
-    image: "./girls_hostel.jpg",
-    title: "Slide 2",
-    description: "Description for slide 2",
-  },
-  {
-    image: "./campus.webp",
-    title: "Slide 3",
-    description: "Description for slide 3",
-  },
-];
-
-export const staticGalleryImages = [
-  { _id: "img1", imageUrl: "/rec_gate.jpg" },
-  { _id: "img2", imageUrl: "/ndli_award.jpg" },
-  { _id: "img3", imageUrl: "/girls_hostel.jpg" },
-  { _id: "img4", imageUrl: "/principal.jpeg" },
-  { _id: "img5", imageUrl: "/image2.jpeg" },
-  { _id: "img6", imageUrl: "/boys_hostel.jpg" },
-  { _id: "img7", imageUrl: "/campus.webp" },
-  { _id: "img8", imageUrl: "/image3.jpeg" },
-  { _id: "img9", imageUrl: "/ndli_award.jpg" },
-  { _id: "img10", imageUrl: "/image1.jpeg" },
-  { _id: "img11", imageUrl: "/rec_gate.jpg" },
-  { _id: "img12", imageUrl: "/principal.jpeg" },
-  { _id: "img13", imageUrl: "/girls_hostel.jpg" },
-  { _id: "img14", imageUrl: "/boys_hostel.jpg" },
-  { _id: "img15", imageUrl: "/image2.jpeg" },
-  { _id: "img16", imageUrl: "/image3.jpeg" },
-  { _id: "img17", imageUrl: "/campus.webp" },
-  { _id: "img18", imageUrl: "/image1.jpeg" },
+  { image: "/hostel-boys.jpg", title: "Slide 1" },
+  { image: "/hostel-girls.jpg", title: "Slide 2" },
+  { image: "/campus.webp", title: "Slide 3" },
 ];
 
 export const testimonials = [
   {
     id: 1,
     name: "Monika Gupta",
-    role: "Programmer",
-    image: "./monika.jpg",
+    role: "Lecturer",
+    image: "/testimonials/monika.jpg",
     quote:
       "I have been associated with TPC since 2008. To me, it has always been a pleasure to serve the institute.",
   },
@@ -89,7 +61,7 @@ export const testimonials = [
     id: 2,
     name: "Kunnal Thapa",
     role: "Alumni",
-    image: "./kunnal.jpg",
+    image: "/testimonials/kunnal.jpg",
     quote:
       "My alma mater, there has been a much better improvement overall after the new building started operating.",
   },
@@ -97,7 +69,7 @@ export const testimonials = [
     id: 3,
     name: "Gurmehak Kaur",
     role: "Lecturer",
-    image: "./gurmehak.jpg",
+    image: "/testimonials/gurmehak.jpg",
     quote:
       "We take extreme pleasure in getting associated with TPC. We anticipate your extended service for fulfilling our manpower requirements in a long run.",
   },
@@ -105,7 +77,7 @@ export const testimonials = [
     id: 4,
     name: "Arsheen Kaur",
     role: "Lecturer",
-    image: "./arsheen.jpg",
+    image: "/testimonials/arsheen.jpg",
     quote:
       "The faculty support and resources available have been instrumental in my academic journey.",
   },
@@ -113,170 +85,95 @@ export const testimonials = [
     id: 5,
     name: "Deepak Batish",
     role: "Lecturer",
-    image: "./deepak.jpg",
+    image: "/testimonials/deepak.jpg",
     quote:
       "The collaborative environment and state-of-the-art facilities make this institution truly special.",
   },
 ];
 
 export const companies = [
-  { id: 1, name: "Accenture", logo: "./accenture.jpg" },
-  { id: 2, name: "Godrej", logo: "./godrej.jpg" },
-  { id: 3, name: "Wipro", logo: "./wipro.jpg" },
-  { id: 4, name: "Larsen & Toubro", logo: "./larsen.jpg" },
-  { id: 5, name: "Schlumberger", logo: "./schlumberger.jpg" },
-  { id: 6, name: "Owens", logo: "./owens.jpeg" },
-  { id: 7, name: "United Spirits", logo: "./United_Spirits.jpg" },
-  { id: 8, name: "Bhushan Steel", logo: "./Bhushan_Steel.jpg" },
-];
-
-export const faqs = [
-  {
-    id: 1,
-    question: "What programs does the college offer?",
-    answer:
-      "We offer a variety of undergraduate and postgraduate programs in engineering, sciences, and humanities.",
-  },
-  {
-    id: 2,
-    question: "How can I apply for admission?",
-    answer:
-      "You can apply online through our official website or visit the admissions office.",
-  },
-  {
-    id: 3,
-    question: "Does the college provide hostel facilities?",
-    answer:
-      "Yes, we offer hostel facilities for both boys and girls with modern amenities.",
-  },
-  {
-    id: 4,
-    question: "What are the campus facilities?",
-    answer:
-      "We offer state-of-the-art laboratories, library, sports complex, and modern hostel facilities.",
-  },
-  {
-    id: 5,
-    question: "Whom to contact for admission related queries?",
-    answer: "75088-55997, 90563-40134 OR tpcadmissions@thapar.edu",
-  },
-];
-
-export const courses = [
-  {
-    id: 1,
-    department: "Computer Science & Engineering",
-    approvedIntake: 120,
-  },
-  {
-    id: 2,
-    department: "Electrical Engineering",
-    approvedIntake: 60,
-  },
-  {
-    id: 3,
-    department: "Mechanical Engineering",
-    approvedIntake: 60,
-  },
-  {
-    id: 4,
-    department: "Civil Engineering",
-    approvedIntake: 60,
-  },
-  {
-    id: 5,
-    department: "Archtectural Assistantship",
-    approvedIntake: 60,
-  },
+  { id: 1, name: "Accenture", logo: "/companies/accenture.jpg" },
+  { id: 2, name: "Godrej", logo: "/companies/godrej.jpg" },
+  { id: 3, name: "Wipro", logo: "/companies/wipro.jpg" },
+  { id: 4, name: "Larsen & Toubro", logo: "/companies/larsen.jpg" },
+  { id: 5, name: "Schlumberger", logo: "/companies/schlumberger.jpg" },
+  { id: 6, name: "Owens", logo: "/companies/owens.jpg" },
+  { id: 7, name: "United Spirits", logo: "/companies/united-spirits.jpg" },
+  { id: 8, name: "Bhushan Steel", logo: "/companies/bhushan-steel.jpg" },
 ];
 
 export const HostelData = {
+  intro:
+    "Thapar Polytechnic College provides separate hostels for boys and girls inside the Thapar Technology Campus, Patiala. Living on the campus keeps classrooms, laboratories and the library within a short walk and gives students a quiet, disciplined setting for study.",
+  facilities: [
+    "Shared rooms",
+    "24-hour security",
+    "RO drinking water",
+    "Hot water in bathrooms",
+    "Power backup",
+    "Mess and dining facility",
+    "Common room",
+    "Warden supervision",
+    "Green campus surroundings",
+    "Playground for sports and exercise",
+  ],
   boys: [
     {
-      title: "Block A - Pearl House",
-      description:
-        "Boys hostel has 40 rooms. It is located within the campus with lush green lawns. Hostel fee is ₹25,450 per annum (room rent) + ₹5,000 (refundable security). 24-hour security is provided with guards on rotation duty.",
-      capacity:
-        "The hostel accommodates 120 students in three-seated rooms, totaling 40 rooms.",
-      facilities: [
-        "Color TV and Newspaper",
-        "Table Tennis Room",
-        "RO Water Purifier and Water Cooler",
-        "Geysers in bathrooms for hot water",
-        "Playground",
-        "24/7 Water and Electricity supply",
+      title: "Boys Hostel",
+      description: [
+        "The boys' hostel stands inside the campus, surrounded by green lawns, and is a short walk from the classrooms, laboratories and library.",
+        "Students stay in shared rooms in a calm setting that suits both study and rest. Guards are on duty round the clock, so parents can be assured of the safety of their ward.",
       ],
-      image: "./boys_hostel.jpg",
+      image: "/hostel-boys.jpg",
     },
   ],
   girls: [
     {
-      title: "Block B - Sapphire House",
-      description:
-        "Girls hostel has 10 rooms. It is located within the campus with lush green lawns. Hostel fee is ₹25,450 per annum (room rent) + ₹5,000 (refundable security). 24-hour security is provided with guards on rotation duty.",
-      capacity:
-        "The hostel accommodates 30 students in three-seated rooms, totaling 10 rooms.",
-      facilities: [
-        "Color TV and Newspaper",
-        "Fully Automatic Washing Machine",
-        "165 L Capacity Fridge",
-        "RO Water Purifier and Water Cooler",
-        "Geysers in bathrooms for hot water",
-        "Power Backup (Generator)",
-        "24/7 Water and Electricity supply",
+      title: "Girls Hostel",
+      description: [
+        "The girls' hostel is located inside the campus among green lawns, close to the academic blocks, so students can reach their classes and laboratories easily.",
+        "The hostel offers a safe and comfortable home away from home, with guards on duty round the clock and a peaceful environment in which students can focus on their studies.",
       ],
-      image: "./girls_hostel.jpg",
+      image: "/hostel-girls.jpg",
     },
   ],
-};
-
-export const staticLibrarian = {
-  _id: null,
-  name: "Unknown Librarian",
-  designation: "Assistant Librarian",
-  email: "unknown@mail.com",
-  phone: "XXXXX-XXXXX",
-  joinedDate: "0000-00-00",
-  experience: "0",
-  image: "/default_user_img.jpeg",
-  department: "Library",
 };
 
 export const policyContent = [
   {
     id: "scholarship",
-    heading: "Scholarships Policy",
+    title: "Scholarships Policy",
     points: [
-      "Parent/Guardian income should not exceed Rs. 2,50,000/- per annum",
+      "Parent/Guardian annual income should not exceed the limit set under the applicable scholarship scheme",
       "Scholar cannot hold any other scholarship/stipend",
       "Attested copy of Punjab Domicile Certificate required",
     ],
   },
   {
     id: "examination",
-    heading: "Examination Guidelines",
-    sections: [
+    title: "Examination Guidelines",
+    groups: [
       {
         subheading: "General Rules",
         points: [
           "Examinations are conducted every semester",
-          "Students must submit completed examination forms with requisite fees",
-          "Forms must be submitted online through www.pbteched.net",
+          "Students must submit completed examination forms with the requisite fees",
+          "Forms must be submitted online through the Board's official website",
         ],
       },
       {
         subheading: "Re-evaluation",
         points: [
-          "Fee: Rs. 800.00 per subject",
-          "Must apply within 10 days of result display",
-          "Maximum two subjects allowed across semesters",
-          "Cannot apply for both rechecking and re-evaluation in same subject",
+          "Fee per subject as prescribed by the Board",
+          "Must apply within the time limit notified after the result is declared",
+          "Number of subjects allowed is limited as per Board rules",
+          "Cannot apply for both rechecking and re-evaluation in the same subject",
         ],
       },
       {
         subheading: "Important Guidelines",
         points: [
-          "Maximum course completion period is twice the duration of diploma",
+          "The course must be completed within the maximum period allowed by the Board",
           "Only admit card allowed in examination center",
           "No phones, calculators, or papers allowed",
         ],
@@ -285,42 +182,36 @@ export const policyContent = [
   },
   {
     id: "attendance",
-    heading: "Attendance Requirements",
+    title: "Attendance Policy",
     points: [
-      "75% overall attendance required in theory and practical",
-      "Minimum 60% attendance required in each subject",
-      "5% attendance shortage can be condoned by Principal on medical grounds",
-      "Additional 5% condonation possible through Board Secretary",
-      "Medical certificates must be submitted within 7 days of return",
+      "Minimum overall attendance, as prescribed by the Board, required in theory and practical",
+      "Minimum attendance required in each subject as per Board norms",
+      "Attendance shortage can be condoned by the Principal on medical grounds, within the permitted limit",
+      "Further condonation possible through the Board Secretary",
+      "Medical certificates must be submitted within the prescribed time after return",
     ],
   },
   {
     id: "migration",
-    heading: "Migration Requirements",
-    sections: [
+    title: "Migration Policy",
+    groups: [
       {
         subheading: "3rd Semester Requirements",
-        points: [
-          "Must pass 1st semester in first attempt",
-          "Fee of Rs. 500/- required",
-        ],
+        points: ["Must pass 1st semester in first attempt", "Prescribed migration fee required"],
       },
       {
         subheading: "5th Semester Requirements",
-        points: [
-          "Must pass 1st, 2nd & 3rd semester",
-          "Fee of Rs. 500/- required",
-        ],
+        points: ["Must pass 1st, 2nd & 3rd semester", "Prescribed migration fee required"],
       },
     ],
   },
   {
     id: "tradeChange",
-    heading: "Trade Change Rules",
+    title: "Trade Change Policy",
     points: [
       "Trade change allowed only in 3rd semester",
       "Must clear 1st semester in first attempt",
-      "Application fee: Rs. 500/- (demand draft)",
+      "Prescribed application fee, payable by demand draft",
     ],
   },
 ];
@@ -359,15 +250,3 @@ export const principalKeyHighlights = [
     ],
   },
 ];
-
-export const principalContactInfo = {
-  image: "/principal.jpeg",
-  name: "Dr. Ankush Kansal",
-  mail: "principaltpc@thapar.edu",
-  phone: "91 XXXXX-XXXXX",
-  timmings: "9:00 AM - 5:00 PM",
-  linkedinURL: "",
-  instagramURL: "",
-  twitterURL: "",
-  facebookURL: "",
-};
