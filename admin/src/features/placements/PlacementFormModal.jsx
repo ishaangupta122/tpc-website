@@ -2,29 +2,20 @@ import { InputText } from "primereact/inputtext";
 import { Dropdown } from "primereact/dropdown";
 import { usePlacements } from "../../context";
 import { useNotify } from "../../context/NotificationContext";
-import { useFormValues } from "../../hooks/useFormValues";
-import { useFieldErrors } from "../../hooks/useFieldErrors";
-import { TEACHING_DEPARTMENT_OPTIONS } from "../../constants/options";
-import Field from "../../components/forms/Field";
-import FormDialog from "../../components/forms/FormDialog";
+import { useFormValues, useFieldErrors } from "../../hooks/useForm";
+import { TEACHING_DEPARTMENT_OPTIONS } from "../../lib/constants";
+import { Field } from "../../components/FormFields";
+import { FormDialog } from "../../components/Dialogs";
 
 const toValues = (row) => ({
   year: row?.year || "",
   department: row?.department || "",
   approvedIntake: row?.approvedIntake ?? "",
-  companiesVisited: row?.companiesVisited ?? "",
-  studentsPlaced: row?.studentsPlaced ?? "",
   avgPackage: row?.avgPackage ?? "",
 });
 
-const NUMBER_FIELDS = [
-  ["approvedIntake", "Approved Intake", "e.g. 60 (number of seats)"],
-  ["companiesVisited", "Companies Visited", "e.g. 25"],
-  ["studentsPlaced", "Students Placed", "e.g. 48"],
-];
+const NUMBER_FIELDS = [["approvedIntake", "Approved Intake", "e.g. 60 (number of seats)"]];
 
-// Add (row = null) or edit one department row of a placement year.
-// Adding to an existing year merges the department into that year.
 const PlacementFormModal = ({ isOpen, onClose, row }) => {
   const isEdit = Boolean(row);
   const { addRow, updateRow } = usePlacements();
@@ -32,8 +23,6 @@ const PlacementFormModal = ({ isOpen, onClose, row }) => {
   const { values, setValue } = useFormValues(isOpen, row, toValues);
   const { errors, clear, reset, fail, show } = useFieldErrors();
 
-  // A saved department that is not on the list (typed in earlier) stays
-  // selectable, so editing a row never loses it.
   const departmentOptions =
     values.department &&
     !TEACHING_DEPARTMENT_OPTIONS.some((option) => option.value === values.department)
@@ -50,12 +39,11 @@ const PlacementFormModal = ({ isOpen, onClose, row }) => {
     if (!/^\d{4}$/.test(String(values.year).trim()))
       found.year = "Enter the year as 4 digits, like 2025.";
     if (!values.department.trim()) found.department = "Select a department.";
-    const whole = (value) => String(value).trim() !== "" && Number.isInteger(Number(value)) && Number(value) >= 0;
+    const whole = (value) =>
+      String(value).trim() !== "" && Number.isInteger(Number(value)) && Number(value) >= 0;
     NUMBER_FIELDS.forEach(([name, label]) => {
       if (!whole(values[name])) found[name] = `Enter ${label.toLowerCase()} as a whole number.`;
     });
-    if (!found.approvedIntake && !found.studentsPlaced && Number(values.studentsPlaced) > Number(values.approvedIntake))
-      found.studentsPlaced = "Students placed cannot be more than the approved intake.";
     if (String(values.avgPackage).trim() === "" || !(Number(values.avgPackage) >= 0))
       found.avgPackage = "Enter the average package in LPA, like 4.5.";
     if (Object.keys(found).length) fail(found);

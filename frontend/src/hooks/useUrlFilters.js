@@ -1,9 +1,6 @@
 import { useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 
-// Filters kept in the URL (/faculty?q=singh&department=CSE), so they survive a
-// reload, the back button and a shared link. An empty filter is left out of the URL.
-//   const [filters, setFilter] = useUrlFilters(["q", "department"]);
 export const useUrlFilters = (names) => {
   const [params, setParams] = useSearchParams();
 

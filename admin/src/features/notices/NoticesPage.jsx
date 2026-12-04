@@ -2,18 +2,19 @@ import { useEffect, useMemo, useState } from "react";
 import { Column } from "primereact/column";
 import { FileText } from "lucide-react";
 import { useNotices } from "../../context";
-import { noticesApi } from "../../api";
+import { noticesApi } from "../../lib/api";
 import { useNotify } from "../../context/NotificationContext";
-import { useDialogs } from "../../hooks/useDialogs";
-import { useConfirmDelete } from "../../hooks/useConfirmDelete";
-import { matchesSearch } from "../../utils/search";
-import PageContainer from "../../components/ui/PageContainer";
-import PageHeader from "../../components/ui/PageHeader";
-import FilterBar from "../../components/ui/FilterBar";
-import DataCard from "../../components/ui/DataCard";
-import RowActions from "../../components/ui/RowActions";
-import TruncateText from "../../components/ui/TruncateText";
-import PdfFormModal from "../../components/forms/PdfFormModal";
+import { useDialogs, useConfirmDelete } from "../../hooks/useListPage";
+import { matchesSearch } from "../../lib/utils";
+import {
+  PageContainer,
+  PageHeader,
+  FilterBar,
+  DataCard,
+  RowActions,
+  TruncateText,
+} from "../../components/ui";
+import PdfFormModal from "../../components/PdfFormModal";
 
 const NoticesPage = () => {
   const { items, loading, error, refresh, create, update, remove } = useNotices();
@@ -22,12 +23,9 @@ const NoticesPage = () => {
   const notify = useNotify();
   const [search, setSearch] = useState("");
 
-  // The list as arranged on screen; follows the server list and is updated at
-  // once when a row is dropped, before the new order is saved.
   const [rows, setRows] = useState(items);
   useEffect(() => setRows(items), [items]);
 
-  // Dragging only makes sense on the full list, so it is off while searching.
   const searching = search.trim() !== "";
   const notices = useMemo(
     () => (searching ? rows.filter((notice) => matchesSearch(notice, ["title"], search)) : rows),
@@ -47,8 +45,7 @@ const NoticesPage = () => {
   };
 
   const handleSubmit = async ({ title, highlight }, file) => {
-    if (dialogs.formItem)
-      await update(dialogs.formItem._id, { title, highlight }, file);
+    if (dialogs.formItem) await update(dialogs.formItem._id, { title, highlight }, file);
     else await create({ title, highlight }, file);
     notify.success(dialogs.formItem ? "Notice updated." : "Notice added.");
   };
@@ -67,17 +64,13 @@ const NoticesPage = () => {
         subtitle="Drag the handle on a row to change the order shown on the home page"
         actionLabel="Add Notice"
         onAction={dialogs.openAdd}
+        error={error}
+        onRetry={refresh}
       />
-      <FilterBar
-        search={search}
-        onSearchChange={setSearch}
-        placeholder="Search Notices..."
-      />
+      <FilterBar search={search} onSearchChange={setSearch} placeholder="Search Notices..." />
       <DataCard
         value={notices}
         loading={loading}
-        error={error}
-        onRetry={refresh}
         emptyMessage="No Notices Found."
         onReorder={searching ? undefined : handleReorder}>
         <Column
@@ -90,9 +83,7 @@ const NoticesPage = () => {
           field="highlight"
           body={(row) =>
             row.highlight ? (
-              <span className="-mx-2 rounded bg-yellow-300 px-2 py-0.5">
-                Yes
-              </span>
+              <span className="-mx-2 rounded bg-yellow-300 px-2 py-0.5">Yes</span>
             ) : (
               "No"
             )
@@ -115,10 +106,7 @@ const NoticesPage = () => {
           frozen
           alignFrozen="right"
           body={(row) => (
-            <RowActions
-              onEdit={() => dialogs.openEdit(row)}
-              onDelete={() => handleDelete(row)}
-            />
+            <RowActions onEdit={() => dialogs.openEdit(row)} onDelete={() => handleDelete(row)} />
           )}
         />
       </DataCard>

@@ -1,4 +1,4 @@
-import ContentManager from "../../components/crud/ContentManager";
+import ContentManager from "../../components/ContentManager";
 import { useSuccessStories } from "../../context";
 
 const config = {

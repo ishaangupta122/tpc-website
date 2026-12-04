@@ -13,19 +13,13 @@ const GallerySection = () => {
   const { images, loading, error, refresh } = useGalleryImages();
   const [previewIndex, setPreviewIndex] = useState(null);
 
-  // 6 thumbnails on small screens (2 columns x 3 rows) and 8 on large screens
-  // (4 columns x 2 rows); the extra two are hidden with CSS, so no resize
-  // listener is needed.
   const preview = images.slice(0, 8);
 
   return (
     <section id="gallery" className="py-24 bg-slate-100">
       <div className="site-container flex justify-between flex-wrap lg:flex-nowrap gap-8 w-full h-full">
-        {/* Instagram Embed */}
         <InstaEmbed />
 
-        {/* Gallery Section: on large screens it is exactly as tall as the
-            Instagram card, and the thumbnails fill the space left under the heading. */}
         <div className="w-full flex flex-col">
           <div className="flex items-center justify-between mb-8">
             <h2 className="section-title with-rule">

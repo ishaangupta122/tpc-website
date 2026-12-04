@@ -5,33 +5,28 @@ import { Logger } from '@nestjs/common';
 import { Connection } from 'mongoose';
 import { getConnectionToken } from '@nestjs/mongoose';
 import helmet from 'helmet';
-import { AppModule } from './app.module';
-import { getUploadRoot } from './storage/storage.constants';
+import { config as loadEnvFile } from 'dotenv';
+import { uploadRoot } from './core/env';
 
 const DEV_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 async function bootstrap() {
+  loadEnvFile({ quiet: true });
+  if (process.env.MOCK_DATA === 'true') {
+    if (process.env.NODE_ENV === 'production')
+      throw new Error('MOCK_DATA cannot be used in production');
+    const { startMockMode } = await import('./mock/mock-mode');
+    await startMockMode();
+  }
+  const { AppModule } = await import('./app.module');
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const config = app.get(ConfigService);
   const logger = new Logger('Bootstrap');
   const production = config.get('NODE_ENV') === 'production';
   const port = config.get<number>('PORT', 3000);
 
-  // Behind a reverse proxy (nginx, Render, ...) the real client IP is needed
-  // for rate limiting: set TRUST_PROXY=1.
-  if (config.get('TRUST_PROXY')) {
-    app.set(
-      'trust proxy',
-      Number(config.get('TRUST_PROXY')) || config.get('TRUST_PROXY'),
-    );
-  }
-
-  // Security headers. Uploaded images are shown on the (cross-origin) website,
-  // so they must stay embeddable.
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-  // Only the website and the admin panel may call the API from a browser.
-  // Development: any localhost port. Production: CORS_ORIGINS is required.
   const allowed = String(config.get('CORS_ORIGINS', ''))
     .split(',')
     .map((origin) => origin.trim().replace(/\/$/, ''))
@@ -49,7 +44,7 @@ async function bootstrap() {
     maxAge: 86400,
   });
 
-  app.useStaticAssets(getUploadRoot(), {
+  app.useStaticAssets(uploadRoot(), {
     prefix: '/uploads',
     index: false,
     dotfiles: 'ignore',

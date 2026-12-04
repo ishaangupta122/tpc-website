@@ -1,12 +1,5 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
-import { authApi } from "../api";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { authApi } from "../lib/api";
 import {
   AUTH_EXPIRED_EVENT,
   clearSession,
@@ -14,13 +7,10 @@ import {
   getToken,
   isTokenExpired,
   storeSession,
-} from "../utils/auth";
+} from "../lib/auth";
 
 const AuthContext = createContext(null);
 
-// The signed-in admin, restored from the stored token on load.
-//   const { user, isAuthenticated, login, logout } = useAuth();
-// login() throws an Error with a readable message when the credentials are wrong.
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     const token = getToken();
@@ -38,21 +28,16 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   }, []);
 
-  // A stored token may have been revoked or tampered with: ask the server once
-  // on load. A rejection (401) is handled by the listener below and signs out.
   useEffect(() => {
     if (user) authApi.me().catch(() => {});
-    // Only on first load: later sign-ins are verified by the login itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The API client fires this when the server rejects the token (401).
   useEffect(() => {
     window.addEventListener(AUTH_EXPIRED_EVENT, logout);
     return () => window.removeEventListener(AUTH_EXPIRED_EVENT, logout);
   }, [logout]);
 
-  // Sign out on schedule when the token runs out, even if the tab sits idle.
   useEffect(() => {
     const timer = setInterval(() => {
       const token = getToken();

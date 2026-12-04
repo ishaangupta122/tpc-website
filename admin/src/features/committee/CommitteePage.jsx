@@ -1,14 +1,16 @@
 import { Column } from "primereact/column";
 import { useCommittee } from "../../context";
 import { useListPage } from "../../hooks/useListPage";
-import { DESIGNATION_OPTIONS } from "../../constants/options";
-import PageContainer from "../../components/ui/PageContainer";
-import PageHeader from "../../components/ui/PageHeader";
-import FilterBar from "../../components/ui/FilterBar";
-import DataCard from "../../components/ui/DataCard";
-import RowActions from "../../components/ui/RowActions";
-import TruncateText from "../../components/ui/TruncateText";
-import ViewDialog from "../../components/forms/ViewDialog";
+import { DESIGNATION_OPTIONS } from "../../lib/constants";
+import {
+  PageContainer,
+  PageHeader,
+  FilterBar,
+  DataCard,
+  RowActions,
+  TruncateText,
+} from "../../components/ui";
+import { ViewDialog } from "../../components/Dialogs";
 import CommitteeFormModal from "./CommitteeFormModal";
 
 const DESIGNATION_COLORS = {
@@ -23,7 +25,13 @@ const SEARCH_FIELDS = ["name", "designation"];
 const CommitteePage = () => {
   const { items, loading, error, refresh, remove } = useCommittee();
   const {
-    dialogs, search, setSearch, filterValue, setFilterValue, rows: members, handleDelete,
+    dialogs,
+    search,
+    setSearch,
+    filterValue,
+    setFilterValue,
+    rows: members,
+    handleDelete,
   } = useListPage({
     items,
     remove,
@@ -42,6 +50,8 @@ const CommitteePage = () => {
         subtitle="Manage and organize committee members"
         actionLabel="Add New Member"
         onAction={dialogs.openAdd}
+        error={error}
+        onRetry={refresh}
       />
       <FilterBar
         search={search}
@@ -54,12 +64,7 @@ const CommitteePage = () => {
           options: DESIGNATION_OPTIONS,
         }}
       />
-      <DataCard
-        value={members}
-        loading={loading}
-        error={error}
-        onRetry={refresh}
-        emptyMessage="No Committee Members Found.">
+      <DataCard value={members} loading={loading} emptyMessage="No Committee Members Found.">
         <Column field="name" header="NAME" sortable />
         <Column
           field="info"

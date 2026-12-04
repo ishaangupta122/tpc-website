@@ -2,14 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const controlClass =
-  "rounded-full p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors";
+  "rounded-full p-2 text-white hover:bg-white/20 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white transition-colors";
 
-// Full-screen image preview shared by the home page and the gallery page.
-//   index === null  -> closed
-//   onNavigate must be a state setter (it is called with a function).
-// Keyboard: Esc closes, Left/Right move (wrapping), Home/End jump, Tab stays
-// inside the dialog. Also: click outside to close, swipe on touch screens,
-// page scroll is locked while open and focus returns to the thumbnail on close.
 const Lightbox = ({ images, index, onClose, onNavigate }) => {
   const total = images.length;
   const open = index !== null && index >= 0 && index < total;
@@ -18,14 +12,11 @@ const Lightbox = ({ images, index, onClose, onNavigate }) => {
   const lastFocused = useRef(null);
   const touchStartX = useRef(null);
 
-  // Functional update: always steps from the latest index, so fast or held-down
-  // arrow keys never skip or repeat an image.
   const go = useCallback(
     (delta) => onNavigate((current) => (current + delta + total) % total),
     [total, onNavigate]
   );
 
-  // Lock page scroll, move focus into the dialog, restore both on close.
   useEffect(() => {
     if (!open) return;
     lastFocused.current = document.activeElement;
@@ -38,7 +29,6 @@ const Lightbox = ({ images, index, onClose, onNavigate }) => {
     };
   }, [open]);
 
-  // Keyboard controls.
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event) => {
@@ -57,7 +47,6 @@ const Lightbox = ({ images, index, onClose, onNavigate }) => {
         event.preventDefault();
         onNavigate(total - 1);
       } else if (event.key === "Tab" && dialogRef.current) {
-        // Keep keyboard focus inside the dialog.
         const buttons = dialogRef.current.querySelectorAll("button");
         const first = buttons[0];
         const last = buttons[buttons.length - 1];
@@ -74,7 +63,6 @@ const Lightbox = ({ images, index, onClose, onNavigate }) => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, go, onClose, onNavigate, total]);
 
-  // Preload the neighbouring images so next/previous feel instant.
   useEffect(() => {
     if (!open || total < 2) return;
     [(index + 1) % total, (index - 1 + total) % total].forEach((i) => {
@@ -149,9 +137,7 @@ const Lightbox = ({ images, index, onClose, onNavigate }) => {
           className="max-h-[78vh] max-w-[90vw] md:max-w-4xl md:max-h-[85vh] rounded-lg object-contain shadow-2xl"
         />
         <figcaption className="text-center text-white">
-          {image.description && (
-            <p className="text-sm text-white/90">{image.description}</p>
-          )}
+          {image.description && <p className="text-sm text-white/90">{image.description}</p>}
           <p className="text-xs text-white/70" aria-live="polite">
             {index + 1} / {total}
           </p>

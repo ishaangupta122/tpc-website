@@ -1,53 +1,33 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Column } from "primereact/column";
-import { departmentsApi } from "../../api";
+import { departmentsApi } from "../../lib/api";
 import { useFaculty } from "../../context";
-import { DEPARTMENTS, RESOURCE_TYPES, findHod } from "../../constants/departments";
-import { useDialogs } from "../../hooks/useDialogs";
-import PageContainer from "../../components/ui/PageContainer";
-import PageHeader from "../../components/ui/PageHeader";
-import DataCard from "../../components/ui/DataCard";
-import RowActions from "../../components/ui/RowActions";
-import ViewDialog from "../../components/forms/ViewDialog";
-import { FormSection, GroupCard } from "../../components/forms/FormParts";
+import { DEPARTMENTS, RESOURCE_TYPES, findHod } from "../../lib/constants";
+import { useDialogs } from "../../hooks/useListPage";
+import { useLoad } from "../../hooks/useLoad";
+import { PageContainer, PageHeader, DataCard, RowActions } from "../../components/ui";
+import { ViewDialog } from "../../components/Dialogs";
+import { FormSection, GroupCard } from "../../components/FormFields";
 import DepartmentFormModal from "./DepartmentFormModal";
 
 const typeLabel = (value) => RESOURCE_TYPES.find((type) => type.value === value)?.label || value;
 
-// The departments are a fixed list. Their description is part of the website and
-// the head of department comes from the Faculty list; here the admin manages the
-// extra pages (HTML pages, PDFs and links) shown on each department page.
 const DepartmentsPage = () => {
   const dialogs = useDialogs();
   const { items: faculty } = useFaculty();
-  const [saved, setSaved] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      setSaved(await departmentsApi.list());
-    } catch (err) {
-      setError(err.message || "Could not load the departments.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
+  const { data, loading, error, refresh } = useLoad(
+    departmentsApi.list,
+    "Could not load the departments."
+  );
 
   const rows = useMemo(
     () =>
       DEPARTMENTS.map((department) => ({
         ...department,
         hod: findHod(faculty, department)?.name || "",
-        pages: saved.find((item) => item.key === department.key)?.pages || [],
+        pages: (data || []).find((item) => item.key === department.key)?.pages || [],
       })),
-    [saved, faculty]
+    [data, faculty]
   );
 
   const viewItem = dialogs.viewItem;
@@ -57,13 +37,10 @@ const DepartmentsPage = () => {
       <PageHeader
         title="Departments"
         subtitle="Manage the extra pages of each department. The head of department comes from Faculty"
-      />
-      <DataCard
-        value={rows}
-        loading={loading}
         error={error}
         onRetry={refresh}
-        emptyMessage="No Departments Found.">
+      />
+      <DataCard value={rows} loading={loading} emptyMessage="No Departments Found.">
         <Column field="name" header="DEPARTMENT" />
         <Column
           header="HEAD OF DEPARTMENT"
@@ -78,10 +55,7 @@ const DepartmentsPage = () => {
           frozen
           alignFrozen="right"
           body={(row) => (
-            <RowActions
-              onView={() => dialogs.openView(row)}
-              onEdit={() => dialogs.openEdit(row)}
-            />
+            <RowActions onView={() => dialogs.openView(row)} onEdit={() => dialogs.openEdit(row)} />
           )}
         />
       </DataCard>

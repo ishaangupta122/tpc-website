@@ -1,32 +1,36 @@
-import { Module } from '@nestjs/common';
+import { Module, ValidationPipe } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import { EventsModule } from './events/events.module';
-import { FacultyModule } from './faculty/faculty.module';
-import { AchievementsModule } from './achievements/achievements.module';
-import { PlacementsModule } from './placements/placements.module';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
-import { AuthModule } from './auth/auth.module';
-import { AuthGuard } from './auth/auth.guard';
-import { validateEnv } from './config/env.validation';
-import { HealthController } from './health.controller';
-import { CommitteeModule } from './committee/committee.module';
-import { GalleryModule } from './gallery/gallery.module';
-import { SuccessStoryModule } from './successstory/successstory.module';
-import { NoticesModule } from './notices/notices.module';
-import { DocumentsModule } from './documents/documents.module';
-import { BlocksModule } from './blocks/blocks.module';
-import { PrincipalModule } from './principal/principal.module';
-import { AicteCoursesModule } from './aicte-courses/aicte-courses.module';
-import { PoliciesModule } from './policies/policies.module';
-import { ContactModule } from './contact/contact.module';
-import { DepartmentsModule } from './departments/departments.module';
+import { validateEnv } from './core/env';
+import { AppExceptionFilter } from './core/exception.filter';
+import { AuthGuard } from './features/auth/auth.guard';
+import { AuthModule } from './features/auth/auth.module';
+import { AchievementsModule } from './features/achievements/achievements.module';
+import { AicteCoursesModule } from './features/aicte-courses/aicte-courses.module';
+import { CommitteeModule } from './features/committee/committee.module';
+import { ContactModule } from './features/contact/contact.module';
+import { DashboardModule } from './features/dashboard/dashboard.module';
+import { DepartmentsModule } from './features/departments/departments.module';
+import { DocumentsModule } from './features/documents/documents.module';
+import { EventsModule } from './features/events/events.module';
+import { FacultyModule } from './features/faculty/faculty.module';
+import { GalleryModule } from './features/gallery/gallery.module';
+import { MediaModule } from './features/media/media.module';
+import { NoticesModule } from './features/notices/notices.module';
+import { PlacementsModule } from './features/placements/placements.module';
+import { PrincipalModule } from './features/principal/principal.module';
+import { SuccessStoryModule } from './features/success-stories/success-stories.module';
+import { SystemModule } from './features/system/system.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
-    // Loose global limit; the login route has its own strict one.
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validate: validateEnv,
+      ignoreEnvFile: process.env.NODE_ENV === 'test',
+    }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 300 }]),
     MongooseModule.forRootAsync({
       inject: [ConfigService],
@@ -35,27 +39,31 @@ import { DepartmentsModule } from './departments/departments.module';
       }),
     }),
     AuthModule,
-    PlacementsModule,
     AchievementsModule,
+    AicteCoursesModule,
+    CommitteeModule,
+    ContactModule,
+    DashboardModule,
+    DepartmentsModule,
+    DocumentsModule,
     EventsModule,
     FacultyModule,
-    CommitteeModule,
     GalleryModule,
-    SuccessStoryModule,
+    MediaModule,
     NoticesModule,
-    DocumentsModule,
-    BlocksModule,
+    PlacementsModule,
     PrincipalModule,
-    AicteCoursesModule,
-    PoliciesModule,
-    ContactModule,
-    DepartmentsModule,
+    SuccessStoryModule,
+    SystemModule,
   ],
-  controllers: [HealthController],
   providers: [
-    // Order matters: rate-limit first, then check the token.
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
+    {
+      provide: APP_PIPE,
+      useValue: new ValidationPipe({ whitelist: true, transform: true }),
+    },
+    { provide: APP_FILTER, useClass: AppExceptionFilter },
   ],
 })
 export class AppModule {}

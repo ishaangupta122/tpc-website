@@ -5,23 +5,19 @@ const PlacementCarousel = () => {
   const scrollRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Duplicate companies for seamless loop
   const allCompanies = [...companies, ...companies];
 
   useEffect(() => {
     const slider = scrollRef.current;
     if (!slider) return;
 
-    // Calculate the duration based on the number of items
-    const animationDuration = companies.length * 5; // 5 seconds per item
+    const animationDuration = companies.length * 5;
 
-    // Add animation styles
     slider.style.cssText = `
       animation: scroll ${animationDuration}s linear infinite;
       animation-play-state: running;
     `;
 
-    // Pause animation on hover
     if (isHovered) {
       slider.style.animationPlayState = "paused";
     }
@@ -48,26 +44,27 @@ const PlacementCarousel = () => {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}>
             <style>{`
-						@keyframes scroll {
-							0% {
-								transform: translateX(0);
-							}
-							100% {
-								transform: translateX(-50%);
-							}
-						}
-					`}</style>
+            @keyframes scroll {
+              0% {
+                transform: translateX(0);
+              }
+              100% {
+                transform: translateX(-50%);
+              }
+            }
+          `}</style>
 
             <div className="overflow-hidden">
               <div ref={scrollRef} className="flex gap-4 w-fit py-2">
                 {allCompanies.map((company, index) => (
                   <div
                     key={`${company.id}-${index}`}
-                    className="flex-none w-48 p-4 bg-white rounded-lg shadow-sm transition-transform hover:scale-105 duration-300">
+                    className="flex-none w-48 p-4 bg-white rounded-lg shadow-xs transition-transform hover:scale-105 duration-300">
                     <img
                       src={company.logo}
                       alt={company.name}
                       className="w-full h-24 object-contain"
+                      loading="lazy"
                     />
                     <p className="mt-2 text-center font-bold text-emerald-800 text-sm">
                       {company.name}

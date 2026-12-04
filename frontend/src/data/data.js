@@ -26,6 +26,11 @@ export const topbarLinks = [
     link: "/mandatory-disclosure",
   },
   {
+    id: 8,
+    name: "EOA",
+    link: "/eoa",
+  },
+  {
     id: 6,
     name: "TPC Newsletter",
     link: "/tpc-newsletter",
@@ -38,30 +43,9 @@ export const topbarLinks = [
 ];
 
 export const homePageCarousel = [
-  { image: "/boys_hostel.jpg", title: "Slide 1" },
-  { image: "/girls_hostel.jpg", title: "Slide 2" },
+  { image: "/hostel-boys.jpg", title: "Slide 1" },
+  { image: "/hostel-girls.jpg", title: "Slide 2" },
   { image: "/campus.webp", title: "Slide 3" },
-];
-
-export const staticGalleryImages = [
-  { _id: "img1", imageUrl: "/rec_gate.jpg" },
-  { _id: "img2", imageUrl: "/ndli_award.jpg" },
-  { _id: "img3", imageUrl: "/girls_hostel.jpg" },
-  { _id: "img4", imageUrl: "/principal.jpeg" },
-  { _id: "img5", imageUrl: "/image2.jpeg" },
-  { _id: "img6", imageUrl: "/boys_hostel.jpg" },
-  { _id: "img7", imageUrl: "/campus.webp" },
-  { _id: "img8", imageUrl: "/image3.jpeg" },
-  { _id: "img9", imageUrl: "/ndli_award.jpg" },
-  { _id: "img10", imageUrl: "/image1.jpeg" },
-  { _id: "img11", imageUrl: "/rec_gate.jpg" },
-  { _id: "img12", imageUrl: "/principal.jpeg" },
-  { _id: "img13", imageUrl: "/girls_hostel.jpg" },
-  { _id: "img14", imageUrl: "/boys_hostel.jpg" },
-  { _id: "img15", imageUrl: "/image2.jpeg" },
-  { _id: "img16", imageUrl: "/image3.jpeg" },
-  { _id: "img17", imageUrl: "/campus.webp" },
-  { _id: "img18", imageUrl: "/image1.jpeg" },
 ];
 
 export const testimonials = [
@@ -69,7 +53,7 @@ export const testimonials = [
     id: 1,
     name: "Monika Gupta",
     role: "Lecturer",
-    image: "/monika.jpg",
+    image: "/testimonials/monika.jpg",
     quote:
       "I have been associated with TPC since 2008. To me, it has always been a pleasure to serve the institute.",
   },
@@ -77,7 +61,7 @@ export const testimonials = [
     id: 2,
     name: "Kunnal Thapa",
     role: "Alumni",
-    image: "/kunnal.jpg",
+    image: "/testimonials/kunnal.jpg",
     quote:
       "My alma mater, there has been a much better improvement overall after the new building started operating.",
   },
@@ -85,7 +69,7 @@ export const testimonials = [
     id: 3,
     name: "Gurmehak Kaur",
     role: "Lecturer",
-    image: "/gurmehak.jpg",
+    image: "/testimonials/gurmehak.jpg",
     quote:
       "We take extreme pleasure in getting associated with TPC. We anticipate your extended service for fulfilling our manpower requirements in a long run.",
   },
@@ -93,7 +77,7 @@ export const testimonials = [
     id: 4,
     name: "Arsheen Kaur",
     role: "Lecturer",
-    image: "/arsheen.jpg",
+    image: "/testimonials/arsheen.jpg",
     quote:
       "The faculty support and resources available have been instrumental in my academic journey.",
   },
@@ -101,56 +85,26 @@ export const testimonials = [
     id: 5,
     name: "Deepak Batish",
     role: "Lecturer",
-    image: "/deepak.jpg",
+    image: "/testimonials/deepak.jpg",
     quote:
       "The collaborative environment and state-of-the-art facilities make this institution truly special.",
   },
 ];
 
 export const companies = [
-  { id: 1, name: "Accenture", logo: "/accenture.jpg" },
-  { id: 2, name: "Godrej", logo: "/godrej.jpg" },
-  { id: 3, name: "Wipro", logo: "/wipro.jpg" },
-  { id: 4, name: "Larsen & Toubro", logo: "/larsen.jpg" },
-  { id: 5, name: "Schlumberger", logo: "/schlumberger.jpg" },
-  { id: 6, name: "Owens", logo: "/owens.jpeg" },
-  { id: 7, name: "United Spirits", logo: "/United_Spirits.jpg" },
-  { id: 8, name: "Bhushan Steel", logo: "/Bhushan_Steel.jpg" },
-];
-
-
-export const courses = [
-  {
-    id: 1,
-    department: "Computer Science & Engineering",
-    approvedIntake: 120,
-  },
-  {
-    id: 2,
-    department: "Electrical Engineering",
-    approvedIntake: 60,
-  },
-  {
-    id: 3,
-    department: "Mechanical Engineering",
-    approvedIntake: 60,
-  },
-  {
-    id: 4,
-    department: "Civil Engineering",
-    approvedIntake: 60,
-  },
-  {
-    id: 5,
-    department: "Architectural Assistantship",
-    approvedIntake: 60,
-  },
+  { id: 1, name: "Accenture", logo: "/companies/accenture.jpg" },
+  { id: 2, name: "Godrej", logo: "/companies/godrej.jpg" },
+  { id: 3, name: "Wipro", logo: "/companies/wipro.jpg" },
+  { id: 4, name: "Larsen & Toubro", logo: "/companies/larsen.jpg" },
+  { id: 5, name: "Schlumberger", logo: "/companies/schlumberger.jpg" },
+  { id: 6, name: "Owens", logo: "/companies/owens.jpg" },
+  { id: 7, name: "United Spirits", logo: "/companies/united-spirits.jpg" },
+  { id: 8, name: "Bhushan Steel", logo: "/companies/bhushan-steel.jpg" },
 ];
 
 export const HostelData = {
   intro:
     "Thapar Polytechnic College provides separate hostels for boys and girls inside the Thapar Technology Campus, Patiala. Living on the campus keeps classrooms, laboratories and the library within a short walk and gives students a quiet, disciplined setting for study.",
-  // The same facilities are listed for both hostels.
   facilities: [
     "Shared rooms",
     "24-hour security",
@@ -170,7 +124,7 @@ export const HostelData = {
         "The boys' hostel stands inside the campus, surrounded by green lawns, and is a short walk from the classrooms, laboratories and library.",
         "Students stay in shared rooms in a calm setting that suits both study and rest. Guards are on duty round the clock, so parents can be assured of the safety of their ward.",
       ],
-      image: "/boys_hostel.jpg",
+      image: "/hostel-boys.jpg",
     },
   ],
   girls: [
@@ -180,7 +134,7 @@ export const HostelData = {
         "The girls' hostel is located inside the campus among green lawns, close to the academic blocks, so students can reach their classes and laboratories easily.",
         "The hostel offers a safe and comfortable home away from home, with guards on duty round the clock and a peaceful environment in which students can focus on their studies.",
       ],
-      image: "/girls_hostel.jpg",
+      image: "/hostel-girls.jpg",
     },
   ],
 };
@@ -188,38 +142,38 @@ export const HostelData = {
 export const policyContent = [
   {
     id: "scholarship",
-    heading: "Scholarships Policy",
+    title: "Scholarships Policy",
     points: [
-      "Parent/Guardian income should not exceed Rs. 2,50,000/- per annum",
+      "Parent/Guardian annual income should not exceed the limit set under the applicable scholarship scheme",
       "Scholar cannot hold any other scholarship/stipend",
       "Attested copy of Punjab Domicile Certificate required",
     ],
   },
   {
     id: "examination",
-    heading: "Examination Guidelines",
-    sections: [
+    title: "Examination Guidelines",
+    groups: [
       {
         subheading: "General Rules",
         points: [
           "Examinations are conducted every semester",
-          "Students must submit completed examination forms with requisite fees",
-          "Forms must be submitted online through www.pbteched.net",
+          "Students must submit completed examination forms with the requisite fees",
+          "Forms must be submitted online through the Board's official website",
         ],
       },
       {
         subheading: "Re-evaluation",
         points: [
-          "Fee: Rs. 800.00 per subject",
-          "Must apply within 10 days of result display",
-          "Maximum two subjects allowed across semesters",
-          "Cannot apply for both rechecking and re-evaluation in same subject",
+          "Fee per subject as prescribed by the Board",
+          "Must apply within the time limit notified after the result is declared",
+          "Number of subjects allowed is limited as per Board rules",
+          "Cannot apply for both rechecking and re-evaluation in the same subject",
         ],
       },
       {
         subheading: "Important Guidelines",
         points: [
-          "Maximum course completion period is twice the duration of diploma",
+          "The course must be completed within the maximum period allowed by the Board",
           "Only admit card allowed in examination center",
           "No phones, calculators, or papers allowed",
         ],
@@ -228,47 +182,41 @@ export const policyContent = [
   },
   {
     id: "attendance",
-    heading: "Attendance Requirements",
+    title: "Attendance Policy",
     points: [
-      "75% overall attendance required in theory and practical",
-      "Minimum 60% attendance required in each subject",
-      "5% attendance shortage can be condoned by Principal on medical grounds",
-      "Additional 5% condonation possible through Board Secretary",
-      "Medical certificates must be submitted within 7 days of return",
+      "Minimum overall attendance, as prescribed by the Board, required in theory and practical",
+      "Minimum attendance required in each subject as per Board norms",
+      "Attendance shortage can be condoned by the Principal on medical grounds, within the permitted limit",
+      "Further condonation possible through the Board Secretary",
+      "Medical certificates must be submitted within the prescribed time after return",
     ],
   },
   {
     id: "migration",
-    heading: "Migration Requirements",
-    sections: [
+    title: "Migration Policy",
+    groups: [
       {
         subheading: "3rd Semester Requirements",
-        points: [
-          "Must pass 1st semester in first attempt",
-          "Fee of Rs. 500/- required",
-        ],
+        points: ["Must pass 1st semester in first attempt", "Prescribed migration fee required"],
       },
       {
         subheading: "5th Semester Requirements",
-        points: [
-          "Must pass 1st, 2nd & 3rd semester",
-          "Fee of Rs. 500/- required",
-        ],
+        points: ["Must pass 1st, 2nd & 3rd semester", "Prescribed migration fee required"],
       },
     ],
   },
   {
     id: "tradeChange",
-    heading: "Trade Change Rules",
+    title: "Trade Change Policy",
     points: [
       "Trade change allowed only in 3rd semester",
       "Must clear 1st semester in first attempt",
-      "Application fee: Rs. 500/- (demand draft)",
+      "Prescribed application fee, payable by demand draft",
     ],
   },
 ];
 
-const principalKeyHighlights = [
+export const principalKeyHighlights = [
   {
     id: 1,
     title: "Infrastructure Development",
@@ -302,34 +250,3 @@ const principalKeyHighlights = [
     ],
   },
 ];
-
-// College contact details: the one place to edit. Used by the footer, the top
-// bar and the Contact page. `tel` is the dialable form, `display` what is shown.
-export const collegeContact = {
-  name: "Thapar Polytechnic College",
-  addressLines: [
-    "Thapar Technology Campus, Bhadson Road,",
-    "Patiala, Punjab - 147001, India",
-  ],
-  phones: [
-    { display: "75088-55997", tel: "+917508855997" },
-    { display: "90563-40134", tel: "+919056340134" },
-  ],
-  email: "tpcadmissions@thapar.edu",
-  hours: "Monday – Friday: 9:00 AM – 5:00 PM",
-};
-
-// Built-in content of the Principal page. The admin can override each part
-// (name, photo, message, highlights); anything left empty falls back to these.
-export const principalDefaults = {
-  image: "/principal.jpeg",
-  name: "Dr. Ankush Kansal",
-  message: [
-    "India today is an emerging economic power. Since the economic liberalization, industry has seen significant growth and the country has successfully leveraged its engineering skills to build a formidable manufacturing sector. The continued improvement in industrial infrastructure coupled with favourable policies and thrust from the Government are expected to help sustain the growth momentum in manufacturing.",
-    "Diploma engineers with practical and skills-oriented training along with supervisory skills have a major role to ensure quality and volume of production in manufacturing sector. Thapar Polytechnic College Patiala is one of the oldest and most reputed Polytechnics of Punjab imparting technical education upto Diploma in seven branches of Engineering.",
-    "Established since 1956 and co-located with the renowned Thapar University in a lush green campus, the College offers a very conducive environment for learning and overall growth. We aim to provide students with industry or job related engineering knowledge, scientific skills, sound knowledge of English to communicate in the field and ability to apply problem solving techniques.",
-    "We have quality infrastructure with fully equipped workshops, labs, library, excellent sports facilities, class rooms and hostels in green and clean surroundings providing a healthy academic environment both for students and faculty. Our well qualified and dedicated faculty is focused on imparting high quality education and mentoring for the students for them to become successful technocrats and worthy citizens of our country.",
-    "I am looking forward for a purposeful participation and whole hearted co-operation from students and teachers in building this institution stronger.",
-  ].join("\n\n"),
-  highlights: principalKeyHighlights,
-};

@@ -1,7 +1,3 @@
-// The website's standard table.
-//   columns  [{ header, render?: (row, index) => node, key?: field name,
-//               className?: text style for the cells, default grey }]
-//   rowKey   (row, index) => unique key
 const DataTable = ({ columns, rows, rowKey }) => (
   <div className="border border-gray-200 rounded-lg">
     <div className="overflow-x-auto">

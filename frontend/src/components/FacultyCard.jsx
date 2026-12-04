@@ -1,10 +1,7 @@
 import { Link } from "react-router-dom";
 import { MoveRight } from "lucide-react";
-import { formatExperience } from "../utils/formatExperience";
-import { formatDate } from "../utils/formatDate";
+import { formatDate, formatExperience } from "../lib/utils";
 
-// Card used by the Faculty and Admin Staff pages.
-//   showPhone  show the phone number instead of the department
 const FacultyCard = ({ member, showPhone = false }) => {
   const experience = formatExperience(member.experience);
 
@@ -21,9 +18,7 @@ const FacultyCard = ({ member, showPhone = false }) => {
         "N/A"
       ),
     ],
-    showPhone
-      ? ["Phone", member.phone || "N/A"]
-      : ["Department", member.department || "N/A"],
+    showPhone ? ["Phone", member.phone || "N/A"] : ["Department", member.department || "N/A"],
     ["Joined", formatDate(member.joinedDate) || "N/A"],
     ["Experience", experience],
   ];
@@ -32,7 +27,7 @@ const FacultyCard = ({ member, showPhone = false }) => {
     <article className="flex h-full w-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md transition-shadow duration-300 hover:shadow-lg">
       <div className="flex items-center gap-4 bg-gradient-to-b from-emerald-800 to-emerald-950 px-6 py-5 text-white">
         <img
-          src={member.image || "/default_user_img.jpeg"}
+          src={member.image || "/avatar.jpeg"}
           alt={member.name}
           className="h-20 w-20 shrink-0 rounded-full border-4 border-white object-cover object-top"
           loading="lazy"

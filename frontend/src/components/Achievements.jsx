@@ -65,9 +65,7 @@ const AchievementsCarousel = ({ className = "" }) => {
               WebkitOverflowScrolling: "touch",
             }}>
             {achievements.map((achievement) => (
-              <div
-                key={achievement._id}
-                className="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-2">
+              <div key={achievement._id} className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-2">
                 <HomeCard
                   image={achievement.image}
                   date={achievement.date}
@@ -84,12 +82,9 @@ const AchievementsCarousel = ({ className = "" }) => {
   );
 };
 
-// Success stories beside the college achievements (all of them, newest first).
 const AchievementsSection = () => {
   return (
-    <section
-      id="achievements"
-      className="bg-white overflow-hidden py-10">
+    <section id="achievements" className="bg-white overflow-hidden py-10">
       <div className="site-container my-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <SuccessStoriesCarousel className="lg:col-span-4" />
         <AchievementsCarousel className="lg:col-span-8" />

@@ -1,7 +1,6 @@
 import { Inbox } from "lucide-react";
 import StatePanel, { IconBadge } from "./StatePanel";
 
-// Empty state: the request worked but there is nothing to show yet.
 const NoDataFound = ({ title = "Data" }) => (
   <StatePanel
     icon={

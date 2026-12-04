@@ -1,6 +1,5 @@
 import StatePanel from "./StatePanel";
 
-// Ring spinner in the brand colours (emerald with a gold accent).
 const Spinner = () => (
   <span className="relative inline-flex h-11 w-11" aria-hidden="true">
     <span className="absolute inset-0 rounded-full border-[3px] border-emerald-900/10" />
@@ -8,7 +7,6 @@ const Spinner = () => (
   </span>
 );
 
-// <Loading title="Events" /> -> "Loading events". `fullPage` is for whole routes.
 const Loading = ({ title = "content", fullPage = false }) => (
   <StatePanel
     fullPage={fullPage}

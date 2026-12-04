@@ -1,12 +1,13 @@
 import HeroSection from "./HeroSection";
 
-// The shell shared by the website's content pages: banner with breadcrumb, then
-// a page heading and the content.
-//   title    banner title
-//   crumb    last breadcrumb label (default: the title)
-//   path     the page's address, for that breadcrumb
-//   heading  [green words, black words], like "College" + "Faculty"
-const PageLayout = ({ title, crumb = title, path, heading, heroImage = "/rec_gate.jpg", children }) => (
+const PageLayout = ({
+  title,
+  crumb = title,
+  path,
+  heading,
+  heroImage = "/campus-gate.webp",
+  children,
+}) => (
   <>
     <HeroSection
       imageUrl={heroImage}

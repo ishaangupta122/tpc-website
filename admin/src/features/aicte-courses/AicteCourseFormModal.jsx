@@ -2,18 +2,16 @@ import { InputText } from "primereact/inputtext";
 import { Dropdown } from "primereact/dropdown";
 import { useAicteCourses } from "../../context";
 import { useNotify } from "../../context/NotificationContext";
-import { useFormValues } from "../../hooks/useFormValues";
-import { useFieldErrors } from "../../hooks/useFieldErrors";
-import { TEACHING_DEPARTMENT_OPTIONS } from "../../constants/options";
-import Field from "../../components/forms/Field";
-import FormDialog from "../../components/forms/FormDialog";
+import { useFormValues, useFieldErrors } from "../../hooks/useForm";
+import { TEACHING_DEPARTMENT_OPTIONS } from "../../lib/constants";
+import { Field } from "../../components/FormFields";
+import { FormDialog } from "../../components/Dialogs";
 
 const toValues = (course) => ({
   department: course?.department || "",
   approvedIntake: course?.approvedIntake ?? "",
 });
 
-// Add (course = null) or edit one row of the AICTE courses table.
 const AicteCourseFormModal = ({ isOpen, onClose, course }) => {
   const isEdit = Boolean(course);
   const { create, update } = useAicteCourses();
@@ -21,8 +19,6 @@ const AicteCourseFormModal = ({ isOpen, onClose, course }) => {
   const { values, setValue } = useFormValues(isOpen, course, toValues);
   const { errors, clear, reset, fail, show } = useFieldErrors();
 
-  // The department names used across the admin. A saved name that is not on
-  // the list stays selectable so editing never loses it.
   const departmentNames = TEACHING_DEPARTMENT_OPTIONS.map((option) => option.label);
   const departmentOptions =
     values.department && !departmentNames.includes(values.department)

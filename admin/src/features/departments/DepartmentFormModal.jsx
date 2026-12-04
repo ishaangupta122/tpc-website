@@ -2,16 +2,20 @@ import { useEffect, useState } from "react";
 import { InputText } from "primereact/inputtext";
 import { Dropdown } from "primereact/dropdown";
 import { UploadCloud } from "lucide-react";
-import { departmentsApi } from "../../api";
+import { departmentsApi, mediaApi } from "../../lib/api";
 import { useNotify } from "../../context/NotificationContext";
-import { checkPdf } from "../../constants/uploads";
-import { useFieldErrors } from "../../hooks/useFieldErrors";
-import { RESOURCE_TYPES } from "../../constants/departments";
-import { newKey } from "../../utils/blocks";
-import Field from "../../components/forms/Field";
-import FormDialog from "../../components/forms/FormDialog";
-import HtmlEditor from "../../components/forms/HtmlEditor";
-import { AddButton, FormSection, GroupCard, RemoveButton } from "../../components/forms/FormParts";
+import { checkPdf, RESOURCE_TYPES } from "../../lib/constants";
+import { useFieldErrors } from "../../hooks/useForm";
+import { newKey } from "../../lib/utils";
+import {
+  Field,
+  HtmlEditor,
+  AddButton,
+  FormSection,
+  GroupCard,
+  RemoveButton,
+} from "../../components/FormFields";
+import { FormDialog } from "../../components/Dialogs";
 
 const toValues = (department) => ({
   pages: (department?.pages || []).map((page) => ({
@@ -37,7 +41,6 @@ const emptyPage = () => ({
   url: "",
 });
 
-// Edit the "Other Pages" of one department: HTML pages, PDF documents and links.
 const DepartmentFormModal = ({ isOpen, onClose, department, onSaved }) => {
   const notify = useNotify();
   const [values, setValues] = useState(() => toValues(department));
@@ -69,11 +72,10 @@ const DepartmentFormModal = ({ isOpen, onClose, department, onSaved }) => {
     }
     setUploading(key);
     try {
-      const { url, name } = await departmentsApi.uploadPdf(file);
+      const { url, name } = await mediaApi.uploadPdf(file);
       setPage(key, { file: url, fileName: name });
       clear(field);
     } catch (err) {
-      // The message goes under the upload box; anything unexpected is a toast.
       if (!show({ [field]: err.fields?.file || err.message })) notify.error(err.message);
     } finally {
       setUploading(null);
@@ -88,7 +90,8 @@ const DepartmentFormModal = ({ isOpen, onClose, department, onSaved }) => {
       const title = page.title.trim();
       if (!title) found[key] = "Enter the title.";
       else if (titles.has(title.toLowerCase())) found[key] = "Another item already has this title.";
-      else if (page.type === "page" && !page.html.trim()) found[key] = "Enter the page content (HTML).";
+      else if (page.type === "page" && !page.html.trim())
+        found[key] = "Enter the page content (HTML).";
       else if (page.type === "pdf" && !page.file) found[key] = "Upload the PDF.";
       else if (page.type === "link" && !/^https?:\/\/\S+$/i.test(page.url.trim()))
         found[key] = "Enter a link starting with http:// or https://";
@@ -183,7 +186,11 @@ const DepartmentFormModal = ({ isOpen, onClose, department, onSaved }) => {
                   )}
 
                   {page.type === "pdf" && (
-                    <Field label="PDF File" required id={`pdf-${page._key}`} error={errors[`pdf-${page._key}`]}>
+                    <Field
+                      label="PDF File"
+                      required
+                      id={`pdf-${page._key}`}
+                      error={errors[`pdf-${page._key}`]}>
                       {page.file && (
                         <p className="mb-2 text-sm text-gray-700">
                           Current file:{" "}

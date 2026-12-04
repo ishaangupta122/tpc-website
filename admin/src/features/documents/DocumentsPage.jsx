@@ -1,19 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { Column } from "primereact/column";
 import { FileText } from "lucide-react";
-import { DOCUMENT_SECTIONS, documentsApi } from "../../api";
+import { DOCUMENT_SECTIONS, documentsApi } from "../../lib/api";
 import { useDocuments } from "../../context";
 import { useNotify } from "../../context/NotificationContext";
-import { useDialogs } from "../../hooks/useDialogs";
-import { useConfirmDelete } from "../../hooks/useConfirmDelete";
-import { matchesSearch } from "../../utils/search";
-import PageContainer from "../../components/ui/PageContainer";
-import PageHeader from "../../components/ui/PageHeader";
-import FilterBar from "../../components/ui/FilterBar";
-import DataCard from "../../components/ui/DataCard";
-import RowActions from "../../components/ui/RowActions";
-import TruncateText from "../../components/ui/TruncateText";
-import PdfFormModal from "../../components/forms/PdfFormModal";
+import { useDialogs, useConfirmDelete } from "../../hooks/useListPage";
+import { matchesSearch } from "../../lib/utils";
+import {
+  PageContainer,
+  PageHeader,
+  FilterBar,
+  DataCard,
+  RowActions,
+  TruncateText,
+} from "../../components/ui";
+import PdfFormModal from "../../components/PdfFormModal";
 
 const sectionLabel = (value) =>
   DOCUMENT_SECTIONS.find((section) => section.value === value)?.label || value;
@@ -26,8 +27,6 @@ const DocumentsPage = () => {
   const [search, setSearch] = useState("");
   const [section, setSection] = useState("");
 
-  // The list as arranged on screen; follows the server list and is updated at
-  // once when a row is dropped, before the new order is saved.
   const [rows, setRows] = useState(items);
   useEffect(() => setRows(items), [items]);
 
@@ -35,14 +34,11 @@ const DocumentsPage = () => {
     () =>
       rows.filter(
         (doc) =>
-          matchesSearch(doc, ["title"], search) &&
-          (section === "" || doc.section === section)
+          matchesSearch(doc, ["title"], search) && (section === "" || doc.section === section)
       ),
     [rows, search, section]
   );
 
-  // Documents are shown on different pages, one section each, so they can only
-  // be arranged inside one section (and not while searching).
   const canReorder = section !== "" && search.trim() === "";
 
   const handleReorder = async (next) => {
@@ -80,6 +76,8 @@ const DocumentsPage = () => {
         subtitle="PDFs for the top bar links. Choose a section, then drag the handle on a row to change its order"
         actionLabel="Add Document"
         onAction={dialogs.openAdd}
+        error={error}
+        onRetry={refresh}
       />
       <FilterBar
         search={search}
@@ -95,8 +93,6 @@ const DocumentsPage = () => {
       <DataCard
         value={documents}
         loading={loading}
-        error={error}
-        onRetry={refresh}
         emptyMessage="No Documents Found."
         onReorder={canReorder ? handleReorder : undefined}>
         <Column
@@ -127,10 +123,7 @@ const DocumentsPage = () => {
           frozen
           alignFrozen="right"
           body={(row) => (
-            <RowActions
-              onEdit={() => dialogs.openEdit(row)}
-              onDelete={() => handleDelete(row)}
-            />
+            <RowActions onEdit={() => dialogs.openEdit(row)} onDelete={() => handleDelete(row)} />
           )}
         />
       </DataCard>

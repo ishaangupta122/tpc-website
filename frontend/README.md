@@ -1,23 +1,43 @@
-# User Frontend (Vite + React)
+# TPC Website
 
-A fast and modern frontend for users built with Vite and React.
+The public website of Thapar Polytechnic College, built with React 19, Vite and Tailwind CSS 4.
+All content comes from the backend API and is managed in the admin.
 
-## 🚀 Getting Started
-
-### 1️⃣ Install Dependencies
+## Setup
 
 ```bash
 npm install
-```
-
-### 2️⃣ Start Development Server
-
-```bash
+cp .env.sample .env
 npm run dev
 ```
 
-### 3️⃣ Build for Production
+| Variable             | Purpose                                                         |
+| -------------------- | --------------------------------------------------------------- |
+| `VITE_BASE_URL`      | Backend URL. Defaults to `http://localhost:3000` in development |
+| `VITE_WEB3FORMS_KEY` | Web3Forms access key for the contact form                       |
 
-```bash
-npm run build
+For sample content, start the backend with `MOCK_DATA=true`.
+
+## Scripts
+
+| Command                | Does                         |
+| ---------------------- | ---------------------------- |
+| `npm run dev`          | Start the development server |
+| `npm run build`        | Build for production         |
+| `npm run lint`         | Run ESLint                   |
+| `npm run format`       | Format with Prettier         |
+| `npm run format:check` | Check formatting             |
+
+## Folders
+
+```
+src/
+  App.jsx       routes and page layout
+  main.jsx      entry point
+  index.css     Tailwind and global styles
+  lib/          API client, data cache, small helpers
+  hooks/        data hooks (useResources), page title, URL filters
+  data/         fixed text: departments, navigation menu, document pages
+  components/   shared building blocks
+  pages/        one file per page
 ```

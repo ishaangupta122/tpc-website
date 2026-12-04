@@ -1,4 +1,4 @@
-import ContentManager from "../../components/crud/ContentManager";
+import ContentManager from "../../components/ContentManager";
 import { useGallery } from "../../context";
 
 const config = {
@@ -11,7 +11,6 @@ const config = {
   useResource: useGallery,
   deleteLabel: (image) => image.description,
   fields: [
-    // The gallery API returns the picture as `imageUrl`.
     { type: "image", key: "imageUrl", label: "Image", required: true },
     {
       name: "description",

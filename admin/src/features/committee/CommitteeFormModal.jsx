@@ -3,11 +3,10 @@ import { InputTextarea } from "primereact/inputtextarea";
 import { Dropdown } from "primereact/dropdown";
 import { useCommittee } from "../../context";
 import { useNotify } from "../../context/NotificationContext";
-import { useFormValues } from "../../hooks/useFormValues";
-import { useFieldErrors } from "../../hooks/useFieldErrors";
-import { DESIGNATION_OPTIONS } from "../../constants/options";
-import Field from "../../components/forms/Field";
-import FormDialog from "../../components/forms/FormDialog";
+import { useFormValues, useFieldErrors } from "../../hooks/useForm";
+import { DESIGNATION_OPTIONS } from "../../lib/constants";
+import { Field } from "../../components/FormFields";
+import { FormDialog } from "../../components/Dialogs";
 
 const toValues = (member) => ({
   name: member?.name || "",
@@ -15,7 +14,6 @@ const toValues = (member) => ({
   designation: member?.designation || "",
 });
 
-// Add (member = null) or edit a committee member.
 const CommitteeFormModal = ({ isOpen, onClose, member }) => {
   const isEdit = Boolean(member);
   const { create, update } = useCommittee();

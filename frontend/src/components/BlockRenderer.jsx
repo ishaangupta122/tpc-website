@@ -1,23 +1,19 @@
 import DOMPurify from "dompurify";
 
-// Renders the page-builder blocks of an achievement. Admins choose only the
-// blocks, their order, content and layout orientation; all styling is fixed
-// here (emerald headings, gray body text) so pages match the rest of the site.
-
-// Masonry columns: every photo keeps its own aspect ratio.
 const GALLERY_COLS = {
   2: "columns-2",
   3: "columns-2 md:columns-3",
   4: "columns-2 md:columns-4",
 };
 
-const paragraphs = (text) =>
-  (text || "").split(/\n{2,}/).filter((p) => p.trim());
+const paragraphs = (text) => (text || "").split(/\n{2,}/).filter((p) => p.trim());
 
 const Paragraphs = ({ text }) => (
   <div className="space-y-4 text-base md:text-lg leading-relaxed text-gray-800">
     {paragraphs(text).map((p, i) => (
-      <p key={i} className="whitespace-pre-line">{p}</p>
+      <p key={i} className="whitespace-pre-line">
+        {p}
+      </p>
     ))}
   </div>
 );
@@ -31,11 +27,7 @@ const sanitize = (html) =>
 const Block = ({ block }) => {
   switch (block.type) {
     case "heading":
-      return (
-        <h2 className="text-xl md:text-2xl font-semibold text-emerald-900">
-          {block.text}
-        </h2>
-      );
+      return <h2 className="text-xl md:text-2xl font-semibold text-emerald-900">{block.text}</h2>;
 
     case "text":
       return <Paragraphs text={block.text} />;
@@ -63,7 +55,6 @@ const Block = ({ block }) => {
       );
 
     case "gallery": {
-      // No photos: nothing to show (and a leftover caption is not shown alone).
       if (!(block.images || []).length) return null;
       const single = block.cols === 1;
       return (
@@ -94,9 +85,7 @@ const Block = ({ block }) => {
             </div>
           )}
           {block.text && (
-            <figcaption className="mt-3 text-center text-sm text-gray-600">
-              {block.text}
-            </figcaption>
+            <figcaption className="mt-3 text-center text-sm text-gray-600">{block.text}</figcaption>
           )}
         </figure>
       );
@@ -104,10 +93,7 @@ const Block = ({ block }) => {
 
     case "html":
       return (
-        <div
-          className="rich-html"
-          dangerouslySetInnerHTML={{ __html: sanitize(block.html) }}
-        />
+        <div className="rich-html" dangerouslySetInnerHTML={{ __html: sanitize(block.html) }} />
       );
 
     default:

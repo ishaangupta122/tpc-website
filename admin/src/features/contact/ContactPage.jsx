@@ -1,35 +1,17 @@
-import { useCallback, useEffect, useState } from "react";
-import { contactApi } from "../../api";
-import { useDialogs } from "../../hooks/useDialogs";
-import PageContainer from "../../components/ui/PageContainer";
-import PageHeader from "../../components/ui/PageHeader";
-import DetailsCard, { DetailRow } from "../../components/ui/DetailsCard";
+import { contactApi } from "../../lib/api";
+import { useDialogs } from "../../hooks/useListPage";
+import { savedOrNull, useLoad } from "../../hooks/useLoad";
+import { PageContainer, PageHeader, DetailsCard, DetailRow } from "../../components/ui";
 import ContactFormModal from "./ContactFormModal";
+import { SOCIAL_PLATFORMS } from "./socialPlatforms";
 
-// The contact details are a single record, shown as a details card.
 const ContactPage = () => {
   const dialogs = useDialogs();
-  const [record, setRecord] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const data = await contactApi.get();
-      // The API answers {} until something has been saved.
-      setRecord(data && data._id ? data : null);
-    } catch (err) {
-      setError(err.message || "Could not load the contact details.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
+  const { data, loading, error, refresh } = useLoad(
+    contactApi.get,
+    "Could not load the contact details."
+  );
+  const record = savedOrNull(data);
 
   return (
     <PageContainer>
@@ -39,14 +21,15 @@ const ContactPage = () => {
         actionLabel={record ? "Edit Contact Details" : "Add Contact Details"}
         isEdit={Boolean(record)}
         onAction={() => (record ? dialogs.openEdit(record) : dialogs.openAdd())}
+        error={error}
+        onRetry={refresh}
       />
 
       <DetailsCard
         loading={loading}
         error={error}
-        onRetry={refresh}
         isEmpty={!record}
-        emptyMessage="Nothing saved yet. The website shows its built-in contact details.">
+        emptyMessage="Nothing saved yet. The website hides the contact details until you add them.">
         {record && (
           <>
             <DetailRow label="College Name">{record.name}</DetailRow>
@@ -60,6 +43,24 @@ const ContactPage = () => {
             <DetailRow label="Phone Numbers">{(record.phones || []).join(", ")}</DetailRow>
             <DetailRow label="Email">{record.email}</DetailRow>
             <DetailRow label="Office Hours">{record.hours || "—"}</DetailRow>
+            {SOCIAL_PLATFORMS.map(({ key, label }) => {
+              const link = record.socials?.[key];
+              return (
+                <DetailRow key={key} label={label}>
+                  {link ? (
+                    <a
+                      href={link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-green-700 hover:underline break-all">
+                      {link}
+                    </a>
+                  ) : (
+                    "Hidden on the website"
+                  )}
+                </DetailRow>
+              );
+            })}
           </>
         )}
       </DetailsCard>

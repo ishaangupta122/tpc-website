@@ -3,7 +3,6 @@ import { Toast } from "primereact/toast";
 
 const NotificationContext = createContext(null);
 
-// App-wide toast messages: const { success, error } = useNotify();
 export const NotificationProvider = ({ children }) => {
   const toast = useRef(null);
 

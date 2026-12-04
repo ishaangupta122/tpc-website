@@ -11,7 +11,6 @@ const LoginPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  // Already signed in: nothing to do here.
   if (isAuthenticated) return <Navigate to="/" replace />;
 
   const handleChange = (e) => {
@@ -24,7 +23,8 @@ const LoginPage = () => {
     e.preventDefault();
     const found = {};
     if (!formData.email.trim()) found.email = "Enter your email address.";
-    else if (!/^\S+@\S+\.\S+$/.test(formData.email.trim())) found.email = "Enter a valid email address.";
+    else if (!/^\S+@\S+\.\S+$/.test(formData.email.trim()))
+      found.email = "Enter a valid email address.";
     if (!formData.password) found.password = "Enter your password.";
     if (Object.keys(found).length) {
       setErrors(found);
@@ -36,7 +36,6 @@ const LoginPage = () => {
       await login(formData.email.trim(), formData.password);
       navigate("/", { replace: true });
     } catch (err) {
-      // Wrong password, too many attempts or no connection: all shown under the password.
       setErrors({ password: err.message || "Unable to sign in. Please try again." });
       setSubmitting(false);
     }
@@ -45,21 +44,15 @@ const LoginPage = () => {
   return (
     <div className="min-h-screen bg-transparent flex flex-col justify-center py-12 sm:px-6 lg:px-10">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <h2 className="text-center text-4xl font-bold text-gray-900 mb-2">
-          Welcome Back
-        </h2>
-        <p className="text-center text-gray-600 text-sm">
-          Login to your admin account
-        </p>
+        <h2 className="text-center text-4xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+        <p className="text-center text-gray-600 text-sm">Login to your admin account</p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-lg mx-4">
         <div className="bg-white py-8 px-4 shadow-lg shadow-green-100/50 sm:rounded-xl sm:px-10 border border-green-50">
           <form className="space-y-6" noValidate onSubmit={handleSubmit}>
             <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
                 Email Address
               </label>
               <div className="mt-1">
@@ -82,9 +75,7 @@ const LoginPage = () => {
             </div>
 
             <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                 Password
               </label>
               <div className="mt-1 relative">

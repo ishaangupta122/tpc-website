@@ -9,16 +9,12 @@ const stats = [
 const DURATION_MS = 2000;
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-// Counts from 0 to `end` once `start` becomes true. Skips the animation for
-// people who prefer reduced motion.
 const useCountUp = (end, start, duration = DURATION_MS) => {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
     if (!start) return;
-    const reduceMotion = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       setValue(end);
       return;
@@ -44,7 +40,6 @@ const Stat = ({ end, suffix, label, start }) => {
 
   return (
     <div className="text-white space-y-2 font-medium flex flex-col justify-center items-center">
-      {/* Visible number animates; screen readers get the final value. */}
       <h3
         className="md:text-5xl text-4xl tabular-nums text-center"
         style={{ minWidth: `${finalText.length}ch` }}
@@ -64,8 +59,6 @@ const StaticData = () => {
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 
-  // Start counting when the section first scrolls into view (or immediately
-  // if it is already visible on load).
   useEffect(() => {
     const node = sectionRef.current;
     if (!node) return;
@@ -88,15 +81,12 @@ const StaticData = () => {
 
   return (
     <section ref={sectionRef} className="relative w-full md:h-52 mt-20">
-      {/* Background Image Layer */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('/boys_hostel.jpg')` }}>
-        {/* Dark Overlay */}
+        style={{ backgroundImage: `url('/hostel-boys.jpg')` }}>
         <div className="absolute inset-0 bg-black/60"></div>
       </div>
 
-      {/* Content Layer */}
       <div className="relative h-full flex items-center justify-center">
         <div className="site-container py-10 md:py-0">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 text-center">

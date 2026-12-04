@@ -1,14 +1,9 @@
 import { useMemo, useState } from "react";
 import { Column } from "primereact/column";
 import { usePlacements } from "../../context";
-import { useDialogs } from "../../hooks/useDialogs";
-import { useConfirmDelete } from "../../hooks/useConfirmDelete";
-import { matchesSearch } from "../../utils/search";
-import PageContainer from "../../components/ui/PageContainer";
-import PageHeader from "../../components/ui/PageHeader";
-import FilterBar from "../../components/ui/FilterBar";
-import DataCard from "../../components/ui/DataCard";
-import RowActions from "../../components/ui/RowActions";
+import { useDialogs, useConfirmDelete } from "../../hooks/useListPage";
+import { matchesSearch } from "../../lib/utils";
+import { PageContainer, PageHeader, FilterBar, DataCard, RowActions } from "../../components/ui";
 import PlacementFormModal from "./PlacementFormModal";
 
 const PlacementsPage = () => {
@@ -21,9 +16,7 @@ const PlacementsPage = () => {
   const filteredRows = useMemo(
     () =>
       rows.filter(
-        (row) =>
-          matchesSearch(row, ["department"], search) &&
-          (year === "" || row.year === year)
+        (row) => matchesSearch(row, ["department"], search) && (year === "" || row.year === year)
       ),
     [rows, search, year]
   );
@@ -42,6 +35,8 @@ const PlacementsPage = () => {
         subtitle="Monitor and manage student placements"
         actionLabel="Add Placement"
         onAction={dialogs.openAdd}
+        error={error}
+        onRetry={refresh}
       />
       <FilterBar
         search={search}
@@ -54,31 +49,17 @@ const PlacementsPage = () => {
           options: years.map((value) => ({ label: value, value })),
         }}
       />
-      <DataCard
-        value={filteredRows}
-        loading={loading}
-        error={error}
-        onRetry={refresh}
-        emptyMessage="No Placements Found.">
+      <DataCard value={filteredRows} loading={loading} emptyMessage="No Placements Found.">
         <Column field="year" header="YEAR" sortable />
         <Column field="department" header="DEPARTMENT" sortable />
         <Column field="approvedIntake" header="APPROVED INTAKE" sortable />
-        <Column field="companiesVisited" header="COMPANIES VISITED" sortable />
-        <Column field="studentsPlaced" header="STUDENTS PLACED" sortable />
-        <Column
-          field="avgPackage"
-          header="AVG PACKAGE"
-          body={(row) => `₹ ${row.avgPackage} LPA`}
-        />
+        <Column field="avgPackage" header="AVG PACKAGE" body={(row) => `₹ ${row.avgPackage} LPA`} />
         <Column
           header="ACTIONS"
           frozen
           alignFrozen="right"
           body={(row) => (
-            <RowActions
-              onEdit={() => dialogs.openEdit(row)}
-              onDelete={() => handleDelete(row)}
-            />
+            <RowActions onEdit={() => dialogs.openEdit(row)} onDelete={() => handleDelete(row)} />
           )}
         />
       </DataCard>

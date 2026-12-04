@@ -1,6 +1,6 @@
-import ContentManager from "../../components/crud/ContentManager";
+import ContentManager from "../../components/ContentManager";
 import { useEvents } from "../../context";
-import { EVENT_CATEGORY_OPTIONS } from "../../constants/options";
+import { EVENT_CATEGORY_OPTIONS } from "../../lib/constants";
 
 const config = {
   entity: "Event",

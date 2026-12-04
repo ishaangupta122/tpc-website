@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { InputText } from "primereact/inputtext";
 import { InputTextarea } from "primereact/inputtextarea";
-import { contactApi } from "../../api";
+import { contactApi } from "../../lib/api";
 import { useNotify } from "../../context/NotificationContext";
-import { useFieldErrors } from "../../hooks/useFieldErrors";
-import { CONTACT_DEFAULTS } from "../../constants/contactDefaults";
-import Field from "../../components/forms/Field";
-import FormDialog from "../../components/forms/FormDialog";
+import { useFieldErrors } from "../../hooks/useForm";
+import { SOCIAL_PLATFORMS } from "./socialPlatforms";
+import { Field } from "../../components/FormFields";
+import { FormDialog } from "../../components/Dialogs";
 
 const PHONE = /^\+?[\d\s-]{7,15}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const URL = /^https?:\/\/[^\s/]+\.[^\s]+$/i;
 
 const toValues = (contact) => ({
   name: contact?.name || "",
@@ -17,18 +18,18 @@ const toValues = (contact) => ({
   phones: (contact?.phones || []).join(", "),
   email: contact?.email || "",
   hours: contact?.hours || "",
+  ...Object.fromEntries(SOCIAL_PLATFORMS.map(({ key }) => [key, contact?.socials?.[key] || ""])),
 });
 
-// Add (contact = null, starts from the built-in details) or edit the details.
 const ContactFormModal = ({ isOpen, onClose, contact, onSaved }) => {
   const isEdit = Boolean(contact);
   const notify = useNotify();
-  const [values, setValues] = useState(() => toValues(CONTACT_DEFAULTS));
+  const [values, setValues] = useState(() => toValues(null));
   const { errors, clear, reset, fail, show } = useFieldErrors();
 
   useEffect(() => {
     if (isOpen) {
-      setValues(toValues(contact || CONTACT_DEFAULTS));
+      setValues(toValues(contact));
       reset();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -53,9 +54,17 @@ const ContactFormModal = ({ isOpen, onClose, contact, onSaved }) => {
     if (!values.email.trim()) found.email = "Enter the email address.";
     else if (!EMAIL.test(values.email.trim()))
       found.email = "Enter a valid email address, like admissions@college.edu.";
+    SOCIAL_PLATFORMS.forEach(({ key, label }) => {
+      if (values[key].trim() && !URL.test(values[key].trim()))
+        found[key] = `Enter the full ${label} address, starting with https://`;
+    });
     if (Object.keys(found).length) fail(found);
 
-    await contactApi.save({ ...values, phones });
+    const socials = Object.fromEntries(
+      SOCIAL_PLATFORMS.map(({ key }) => [key, values[key].trim()])
+    );
+    const { name, address, email, hours } = values;
+    await contactApi.save({ name, address, email, hours, phones, socials });
     notify.success(isEdit ? "Contact details updated." : "Contact details added.");
     await onSaved();
   };
@@ -88,7 +97,9 @@ const ContactFormModal = ({ isOpen, onClose, contact, onSaved }) => {
         <InputTextarea
           value={values.address}
           onChange={(e) => set("address", e.target.value)}
-          placeholder={"e.g. Thapar Technology Campus, Bhadson Road,\nPatiala, Punjab - 147001, India"}
+          placeholder={
+            "e.g. Thapar Technology Campus, Bhadson Road,\nPatiala, Punjab - 147001, India"
+          }
           rows={3}
           className="w-full p-2"
         />
@@ -123,6 +134,24 @@ const ContactFormModal = ({ isOpen, onClose, contact, onSaved }) => {
           className="w-full p-2"
         />
       </Field>
+
+      <div>
+        <h3 className="block text-sm font-medium text-gray-700">Social Media Links</h3>
+        <p className="mt-0.5 text-xs text-gray-500">
+          Shown as icons in the website footer. Leave a link empty to hide that icon.
+        </p>
+      </div>
+      {SOCIAL_PLATFORMS.map(({ key, label, placeholder }) => (
+        <Field key={key} label={label} id={key} error={errors[key]}>
+          <InputText
+            type="url"
+            value={values[key]}
+            onChange={(e) => set(key, e.target.value)}
+            placeholder={placeholder}
+            className="w-full p-2"
+          />
+        </Field>
+      ))}
     </FormDialog>
   );
 };

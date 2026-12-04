@@ -6,13 +6,10 @@ const Testimonials = () => {
     <section id="testimonials" className="bg-[#FFFFFF] py-24">
       <div className="site-container">
         <div className="text-center mb-12">
-          <h2 className="section-title with-rule text-center mb-6">
-            Testimonials
-          </h2>
+          <h2 className="section-title with-rule text-center mb-6">Testimonials</h2>
         </div>
 
         <div className="relative flex items-center">
-          {/* Cards Container */}
           <div
             className="flex w-full overflow-x-scroll scroll-smooth px-2 pb-10 pt-4 lg:mx-4"
             style={{
@@ -40,12 +37,11 @@ const Testimonials = () => {
                             src={testimonial.image}
                             alt={testimonial.name}
                             className="w-full h-full object-cover"
+                            loading="lazy"
                           />
                         </div>
                         <div>
-                          <h4 className="font-semibold text-gray-900 ">
-                            {testimonial.name}
-                          </h4>
+                          <h4 className="font-semibold text-gray-900 ">{testimonial.name}</h4>
                           <p className="text-sm font-semibold text-emerald-800">
                             {testimonial.role}
                           </p>

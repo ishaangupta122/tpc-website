@@ -1,15 +1,36 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
-/* One shared content container: same max width and side gutters on every section. */
+@import "tailwindcss";
+
+@theme {
+  --container-site: 90rem;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 @layer components {
   .site-container {
     @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-12;
   }
 
-  /* Typography scale shared by every page. Colours of the two-tone titles:
-     first part emerald (this class), second part <span className="text-black">. */
   .page-title {
     @apply text-2xl md:text-3xl font-semibold uppercase text-emerald-900;
   }
@@ -19,7 +40,6 @@
   .card-title {
     @apply text-lg md:text-xl font-semibold text-emerald-900;
   }
-  /* Main page titles, and home-page section titles marked `with-rule`, get the yellow underline. */
   .page-title::after,
   .section-title.with-rule::after {
     content: "";
@@ -42,19 +62,168 @@
     @apply h-1 w-28 rounded-full bg-[#FDB714];
   }
 
-  /* Admin-authored HTML blocks on achievement pages: site typography, never the author's own styles. */
   .rich-html {
     @apply text-base md:text-lg leading-relaxed text-gray-800;
   }
-  .rich-html > * + * { @apply mt-4; }
-  .rich-html h1, .rich-html h2 { @apply text-xl md:text-2xl font-semibold text-emerald-900 mt-6; }
-  .rich-html h3, .rich-html h4 { @apply text-lg md:text-xl font-semibold text-emerald-900 mt-5; }
-  .rich-html ul { @apply list-disc pl-6 space-y-1; }
-  .rich-html ol { @apply list-decimal pl-6 space-y-1; }
-  .rich-html a { @apply text-emerald-800 underline underline-offset-4 hover:text-emerald-900; }
-  .rich-html img { @apply max-w-full h-auto rounded-md shadow-md; }
-  .rich-html blockquote { @apply border-l-4 border-[#fdb714] pl-5 italic; }
-  .rich-html table { @apply w-full border-collapse text-left text-sm md:text-base; }
-  .rich-html th { @apply bg-emerald-50 font-semibold text-emerald-900; }
-  .rich-html th, .rich-html td { @apply border border-gray-200 px-3 py-2; }
+  .rich-html > * + * {
+    @apply mt-4;
+  }
+  .rich-html h1,
+  .rich-html h2 {
+    @apply text-xl md:text-2xl font-semibold text-emerald-900 mt-6;
+  }
+  .rich-html h3,
+  .rich-html h4 {
+    @apply text-lg md:text-xl font-semibold text-emerald-900 mt-5;
+  }
+  .rich-html ul {
+    @apply list-disc pl-6 space-y-1;
+  }
+  .rich-html ol {
+    @apply list-decimal pl-6 space-y-1;
+  }
+  .rich-html a {
+    @apply text-emerald-800 underline underline-offset-4 hover:text-emerald-900;
+  }
+  .rich-html img {
+    @apply max-w-full h-auto rounded-md shadow-md;
+  }
+  .rich-html blockquote {
+    @apply border-l-4 border-[#fdb714] pl-5 italic;
+  }
+  .rich-html table {
+    @apply w-full border-collapse text-left text-sm md:text-base;
+  }
+  .rich-html th {
+    @apply bg-emerald-50 font-semibold text-emerald-900;
+  }
+  .rich-html th,
+  .rich-html td {
+    @apply border border-gray-200 px-3 py-2;
+  }
+}
+
+* {
+  font-family: Poppins, sans-serif;
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a4a4a4;
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #898989;
+}
+
+.animate-ticker {
+  animation: ticker 20s linear infinite;
+}
+
+.blink-animation {
+  animation: blink 1s steps(2, start) infinite;
+}
+
+.card-animation {
+  animation: slideIn 0.5s ease-out forwards;
+}
+
+.welcome-text,
+.college-name {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blink {
+  50%,
+  100% {
+    opacity: 1;
+  }
+
+  0% {
+    opacity: 0;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(10rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-reveal {
+  opacity: 0;
+  animation: heroReveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--hero-delay, 0s) forwards;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#achievements,
+#events,
+#placements,
+#gallery,
+#testimonials {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal {
+    animation: none;
+    opacity: 1;
+  }
 }

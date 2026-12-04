@@ -1,14 +1,10 @@
 import { Column } from "primereact/column";
 import { useFaculty } from "../../context";
 import { useListPage } from "../../hooks/useListPage";
-import { FACULTY_DEPARTMENT_OPTIONS } from "../../constants/options";
-import { formatDisplayDate, formatYears } from "../../utils/format";
-import PageContainer from "../../components/ui/PageContainer";
-import PageHeader from "../../components/ui/PageHeader";
-import FilterBar from "../../components/ui/FilterBar";
-import DataCard from "../../components/ui/DataCard";
-import RowActions from "../../components/ui/RowActions";
-import ViewDialog from "../../components/forms/ViewDialog";
+import { FACULTY_DEPARTMENT_OPTIONS } from "../../lib/constants";
+import { formatDisplayDate, formatYears } from "../../lib/utils";
+import { PageContainer, PageHeader, FilterBar, DataCard, RowActions } from "../../components/ui";
+import { ViewDialog } from "../../components/Dialogs";
 import FacultyFormModal from "./FacultyFormModal";
 import ProfileTablesView from "./ProfileTablesView";
 
@@ -17,7 +13,13 @@ const SEARCH_FIELDS = ["name", "department", "email"];
 const FacultyPage = () => {
   const { items, loading, error, refresh, remove } = useFaculty();
   const {
-    dialogs, search, setSearch, filterValue, setFilterValue, rows: faculty, handleDelete,
+    dialogs,
+    search,
+    setSearch,
+    filterValue,
+    setFilterValue,
+    rows: faculty,
+    handleDelete,
   } = useListPage({
     items,
     remove,
@@ -36,6 +38,8 @@ const FacultyPage = () => {
         subtitle="Manage and organize faculty members"
         actionLabel="Add New Faculty"
         onAction={dialogs.openAdd}
+        error={error}
+        onRetry={refresh}
       />
       <FilterBar
         search={search}
@@ -48,18 +52,13 @@ const FacultyPage = () => {
           options: FACULTY_DEPARTMENT_OPTIONS,
         }}
       />
-      <DataCard
-        value={faculty}
-        loading={loading}
-        error={error}
-        onRetry={refresh}
-        emptyMessage="No Faculty Found.">
+      <DataCard value={faculty} loading={loading} emptyMessage="No Faculty Found.">
         <Column
           field="image"
           header="IMAGE"
           body={(row) => (
             <img
-              src={row.image || "/default_user_img.jpeg"}
+              src={row.image || "/avatar.jpeg"}
               alt={row.name}
               className="w-12 h-12 object-cover rounded-full border border-neutral-300"
             />
@@ -146,9 +145,7 @@ const FacultyPage = () => {
           },
           { label: "Joined Date", value: formatDisplayDate(viewItem?.joinedDate) },
           { label: "Education", value: (viewItem?.education || []).join(", ") },
-          ...(viewItem?.image
-            ? [{ label: "Image", value: viewItem.image, type: "image" }]
-            : []),
+          ...(viewItem?.image ? [{ label: "Image", value: viewItem.image, type: "image" }] : []),
         ]}
       />
     </PageContainer>
