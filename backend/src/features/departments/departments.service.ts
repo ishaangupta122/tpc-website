@@ -6,7 +6,11 @@ import {
   DepartmentKey,
   DepartmentResource,
 } from './department.model';
-import { toAbsoluteUrl } from '../../core/uploads';
+import {
+  htmlToAbsoluteUrls,
+  htmlToRelativeUrls,
+  toAbsoluteUrl,
+} from '../../core/uploads';
 import { DEPARTMENT_DOCS_FOLDER } from '../../core/uploads';
 
 const MAX_PAGES = 30;
@@ -52,7 +56,8 @@ const parsePages = (raw: unknown): DepartmentResource[] => {
     if (!title) throw new BadRequestException('Every item needs a title');
     const type = TYPES.includes(item?.type) ? item.type : 'page';
 
-    const html = type === 'page' ? text(item?.html, 100000) : '';
+    const html =
+      type === 'page' ? htmlToRelativeUrls(text(item?.html, 100000)) : '';
     const file = type === 'pdf' ? toRelativePdf(item?.file) : '';
     const url = type === 'link' ? text(item?.url, 1000) : '';
     if (type === 'page' && !html)
@@ -87,7 +92,7 @@ export class DepartmentsService {
         title: page.title,
         slug: page.slug,
         type: page.type || 'page',
-        html: page.html || '',
+        html: htmlToAbsoluteUrls(page.html || ''),
         fileUrl: page.file ? toAbsoluteUrl(page.file) : null,
         url: page.url || '',
       })),

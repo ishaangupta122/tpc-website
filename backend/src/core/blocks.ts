@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { publicBaseUrl } from './env';
+import { htmlToAbsoluteUrls, htmlToRelativeUrls } from './uploads';
 import { Plain } from './request.dto';
 
 const BLOCK_TYPES = [
@@ -83,7 +84,7 @@ export const parseBlocks = (raw: unknown, baseUrl: string): Block[] => {
     .map((item) => ({
       type: item.type as Block['type'],
       text: str(item.text, MAX_TEXT),
-      html: str(item.html, MAX_HTML),
+      html: htmlToRelativeUrls(str(item.html, MAX_HTML)),
       image: toRelative(item.image, baseUrl),
       images: (Array.isArray(item.images) ? item.images : [])
         .slice(0, MAX_GALLERY)
@@ -104,6 +105,7 @@ export const withAbsoluteUrls = (
 ): Block[] =>
   blocks.map((block) => ({
     ...block,
+    html: block.html ? htmlToAbsoluteUrls(block.html) : block.html,
     image: toAbsolute(block.image, baseUrl),
     images: (block.images || []).map((image) => toAbsolute(image, baseUrl)),
   }));
