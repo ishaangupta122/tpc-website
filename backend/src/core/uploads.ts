@@ -114,6 +114,24 @@ export const toAbsoluteUrl = (publicPath?: string | null) => {
   return `${publicBaseUrl()}${publicPath}`;
 };
 
+const escapeRegExp = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Rich HTML stores its own uploads as relative paths, so it keeps working when
+// the API address changes. Links to this API (or a local dev server) are made
+// relative on save and absolute again when served.
+export const htmlToRelativeUrls = (html: string) => {
+  const hosts = [escapeRegExp(publicBaseUrl()), 'https?://localhost(?::\\d+)?'];
+  const pattern = new RegExp(
+    `((?:src|href)=["'])(?:${hosts.join('|')})(/uploads/)`,
+    'gi',
+  );
+  return html.replace(pattern, '$1$2');
+};
+
+export const htmlToAbsoluteUrls = (html: string) =>
+  html.replace(/((?:src|href)=["'])(\/uploads\/)/gi, `$1${publicBaseUrl()}$2`);
+
 export const withFileUrls = <T extends Plain>(doc: T, ...fields: string[]) => ({
   ...doc,
   ...Object.fromEntries(
