@@ -1,20 +1,21 @@
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes, Outlet } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import LoginPage from "./features/auth/LoginPage";
-import DashboardPage from "./features/dashboard/DashboardPage";
-import FacultyPage from "./features/faculty/FacultyPage";
-import EventsPage from "./features/events/EventsPage";
-import AchievementsPage from "./features/achievements/AchievementsPage";
-import SuccessStoriesPage from "./features/success-stories/SuccessStoriesPage";
-import PlacementsPage from "./features/placements/PlacementsPage";
-import CommitteePage from "./features/committee/CommitteePage";
-import GalleryPage from "./features/gallery/GalleryPage";
-import NoticesPage from "./features/notices/NoticesPage";
-import DocumentsPage from "./features/documents/DocumentsPage";
-import PrincipalPage from "./features/principal/PrincipalPage";
-import AicteCoursesPage from "./features/aicte-courses/AicteCoursesPage";
-import ContactPage from "./features/contact/ContactPage";
-import DepartmentsPage from "./features/departments/DepartmentsPage";
+const DashboardPage = lazy(() => import("./features/dashboard/DashboardPage"));
+const FacultyPage = lazy(() => import("./features/faculty/FacultyPage"));
+const EventsPage = lazy(() => import("./features/events/EventsPage"));
+const AchievementsPage = lazy(() => import("./features/achievements/AchievementsPage"));
+const SuccessStoriesPage = lazy(() => import("./features/success-stories/SuccessStoriesPage"));
+const PlacementsPage = lazy(() => import("./features/placements/PlacementsPage"));
+const CommitteePage = lazy(() => import("./features/committee/CommitteePage"));
+const GalleryPage = lazy(() => import("./features/gallery/GalleryPage"));
+const NoticesPage = lazy(() => import("./features/notices/NoticesPage"));
+const DocumentsPage = lazy(() => import("./features/documents/DocumentsPage"));
+const PrincipalPage = lazy(() => import("./features/principal/PrincipalPage"));
+const AicteCoursesPage = lazy(() => import("./features/aicte-courses/AicteCoursesPage"));
+const ContactPage = lazy(() => import("./features/contact/ContactPage"));
+const DepartmentsPage = lazy(() => import("./features/departments/DepartmentsPage"));
 import { NotificationProvider } from "./context/NotificationContext";
 import {
   AchievementsProvider,

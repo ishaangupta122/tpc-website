@@ -1,9 +1,20 @@
-import { InstagramEmbed } from "react-social-media-embed";
 import { useContact } from "../hooks/useResources";
+
+const toEmbedUrl = (url) => {
+  try {
+    const { hostname, pathname } = new URL(url);
+    if (!/(^|\.)instagram\.com$/i.test(hostname)) return null;
+    const path = pathname.replace(/\/+$/, "");
+    return path ? `https://www.instagram.com${path}/embed` : null;
+  } catch {
+    return null;
+  }
+};
 
 const InstaEmbed = () => {
   const instagramUrl = useContact().data.socials.instagram;
   if (!instagramUrl) return null;
+  const embedUrl = toEmbedUrl(instagramUrl);
   return (
     <div className="mx-auto w-full lg:w-[60%] lg:max-w-[410px]">
       <div className="rounded-lg shadow-lg bg-gradient-to-tl from-emerald-700 to-emerald-950 px-5 pt-4 pb-2 w-full lg:h-full">
@@ -19,7 +30,14 @@ const InstaEmbed = () => {
         </div>
         <div className="w-full flex justify-center items-center">
           <div className="w-full sm:max-w-[230px] md:max-w-full overflow-hidden rounded-md">
-            <InstagramEmbed url={instagramUrl} className="w-full" />
+            {embedUrl && (
+              <iframe
+                src={embedUrl}
+                title="Instagram updates"
+                loading="lazy"
+                className="block h-[480px] w-full border-0 bg-white"
+              />
+            )}
           </div>
         </div>
       </div>

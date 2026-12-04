@@ -1,7 +1,7 @@
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
-import { useEffect, useState } from "react";
-import { LogOut, Menu, X } from "lucide-react";
+import { Suspense, useEffect, useState } from "react";
+import { Loader2, LogOut, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "../navigation";
 import { useAuth } from "../context";
 
@@ -9,7 +9,14 @@ export const Layout = () => (
   <div className="flex h-screen overflow-hidden">
     <Sidebar />
     <main className="min-w-0 flex-1 overflow-y-auto bg-[#E5E7EB]">
-      <Outlet />
+      <Suspense
+        fallback={
+          <div className="flex h-full items-center justify-center text-gray-500">
+            <Loader2 className="h-6 w-6 animate-spin" aria-label="Loading page" />
+          </div>
+        }>
+        <Outlet />
+      </Suspense>
     </main>
     <ConfirmDialog />
   </div>
