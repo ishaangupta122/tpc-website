@@ -1,7 +1,9 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink, FileDown, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import HeroSection from "../components/HeroSection";
+import ResourceCard from "../components/ResourceCard";
+import { PREVIEW_LIMIT, groupResources } from "../lib/departmentResources";
 import { formatDate } from "../lib/utils";
 import { useDepartments, useEvents, useFaculty } from "../hooks/useResources";
 
@@ -13,54 +15,7 @@ const SectionHeading = ({ first, second }) => (
   </h2>
 );
 
-const RESOURCE_KINDS = {
-  page: { Icon: FileText, label: "Page" },
-  pdf: { Icon: FileDown, label: "PDF document" },
-  link: { Icon: ExternalLink, label: "External link" },
-};
-
 const isHod = (member) => /head of department|\bhod\b|incharge/i.test(member.designation || "");
-
-const ResourceCard = ({ resource, basePath }) => {
-  const { Icon, label } = RESOURCE_KINDS[resource.type] || RESOURCE_KINDS.page;
-  const className =
-    "group flex h-full items-center gap-4 rounded-xl bg-gray-50 p-4 transition-colors hover:bg-emerald-50";
-  const body = (
-    <>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-800 text-white">
-        <Icon size={20} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold text-gray-900 group-hover:text-emerald-900">
-          {resource.title}
-        </span>
-        <span className="block text-xs text-gray-500">{label}</span>
-      </span>
-      <ArrowRight
-        size={16}
-        className="shrink-0 text-emerald-800 transition-transform group-hover:translate-x-1"
-      />
-    </>
-  );
-
-  if (resource.type === "pdf")
-    return (
-      <a href={resource.fileUrl} target="_blank" rel="noopener noreferrer" className={className}>
-        {body}
-      </a>
-    );
-  if (resource.type === "link")
-    return (
-      <a href={resource.url} target="_blank" rel="noopener noreferrer" className={className}>
-        {body}
-      </a>
-    );
-  return (
-    <Link to={`${basePath}/pages/${resource.slug}`} className={className}>
-      {body}
-    </Link>
-  );
-};
 
 const DepartmentPage = ({
   deptKey,
@@ -278,18 +233,25 @@ const DepartmentPage = ({
             </section>
           )}
 
-          {extraPages.length > 0 && (
-            <section>
-              <SectionHeading first="Other" second="Pages" />
+          {groupResources(extraPages).map(({ type, group, items }) => (
+            <section key={type}>
+              <SectionHeading first="Department" second={group} />
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {extraPages.map((page) => (
+                {items.slice(0, PREVIEW_LIMIT).map((page) => (
                   <li key={page.slug}>
                     <ResourceCard resource={page} basePath={basePath} />
                   </li>
                 ))}
               </ul>
+              {items.length > PREVIEW_LIMIT && (
+                <Link
+                  to={`${basePath}/resources/${type}`}
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-emerald-800 hover:underline">
+                  View all {items.length} <ArrowRight size={14} />
+                </Link>
+              )}
             </section>
-          )}
+          ))}
         </div>
       </div>
     </>

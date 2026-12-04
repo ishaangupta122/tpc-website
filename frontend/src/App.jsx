@@ -27,6 +27,7 @@ const DocumentPage = lazy(() => import("./pages/DocumentPage"));
 const HomePage = lazy(() => import("./pages/HomePage"));
 const AboutPage = lazy(() => import("./pages/About"));
 const DepartmentCustomPage = lazy(() => import("./pages/DepartmentCustomPage"));
+const DepartmentResourceList = lazy(() => import("./pages/DepartmentResourceList"));
 const SuccessStory = lazy(() => import("./pages/SuccessStory"));
 const FacultyProfile = lazy(() => import("./pages/FacultyProfile"));
 
@@ -35,6 +36,7 @@ const departmentRoutes = Object.entries(departments).flatMap(([key, department])
   return [
     { path, element: <DepartmentPage {...department} deptKey={key} /> },
     { path: `${path}/pages/:slug`, element: <DepartmentCustomPage deptKey={key} /> },
+    { path: `${path}/resources/:type`, element: <DepartmentResourceList deptKey={key} /> },
     { path: `${path}/achievements/:achievementId`, element: <AchievementPage /> },
     { path: `${path}/events/:eventId`, element: <EventPage /> },
   ];
